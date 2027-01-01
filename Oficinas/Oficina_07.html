@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O preço da proteção · Oficina 07 · Finanças Quantitativas para Informáticos</title>
+<style>
+:root{color-scheme:light;--ink:#112f40;--paper:#fbf9f1;--sea:#006b64;--brick:#a5401e;--line:#c4cfc7;--faint:#e7f2eb;--secondary:#415963;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:17px;font-size:14px;font-weight:600}
+.strip span{white-space:nowrap;color:#a8e3d2;font-size:13px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;align-items:stretch;gap:clamp(14px,4.7vw,72px);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,42px)}
+nav a{display:flex;align-items:baseline;gap:10px;font-weight:650;font-size:17px;line-height:1.25;color:var(--secondary);text-decoration:none;padding:19px 0 15px;border-bottom:4px solid transparent}
+nav a span{font-size:13px;letter-spacing:.04em}
+nav a[aria-current]{color:var(--sea);border-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(38px,4.5vw,62px)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance;max-width:1000px}
+.intro{font-size:clamp(17px,1.58vw,20px);line-height:1.48;max-width:92ch;margin:15px 0 30px}
+.split{display:grid;grid-template-columns:37% 1fr;gap:clamp(28px,5vw,66px);align-items:start}
+h2{font-size:19px;font-weight:670;letter-spacing:-.02em}
+.controls,.ledger{border-top:2px solid var(--ink);padding-top:15px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inputs{margin-top:21px}
+.label{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:16px;font-weight:600}
+.value{color:var(--sea);font-weight:750;white-space:nowrap;font-size:19px}
+input[type=range]{display:block;cursor:pointer;width:100%;margin:1px 0;height:32px;accent-color:var(--sea)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--secondary)}
+.buttons{margin:19px 0 0;display:flex;flex-wrap:wrap;gap:9px}
+button{color:var(--sea);font:650 15px/1.25 system-ui,sans-serif;cursor:pointer;background:transparent;border:1px solid var(--sea);border-radius:3px;padding:10px 12px}
+button:hover{background:var(--faint)}.reset{border:none;text-decoration:underline;padding:4px 0;font-size:14px;text-underline-offset:4px}
+.quick{display:none}.hint,.method{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:right;vertical-align:baseline;padding:10px 4px 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;font-size:14px;color:var(--secondary)}
+tbody th{font-weight:500}td{white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;margin:17px 0 0;font-weight:650}
+.big{font:500 clamp(33px,3.8vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.good{color:var(--sea)}.bad{color:var(--brick)}
+.verdict{margin-top:9px}
+.question{margin-top:32px;padding:21px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:baseline}
+.question h2{color:var(--brick);font-size:16px}
+.question p{font:500 clamp(22px,2.1vw,28px)/1.25 var(--serif);letter-spacing:-.014em}
+details{margin-top:11px;font-size:16px}
+summary{cursor:pointer;color:var(--sea);font-weight:650;width:fit-content}
+details div{margin-top:8px;max-width:83ch}
+footer{padding:18px 0 30px;margin-top:7px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px;color:var(--secondary)}
+footer a{color:var(--sea);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.split{grid-template-columns:1fr;gap:27px}.quick{display:block;color:var(--ink);font-weight:650;margin-top:12px;line-height:1.55}.quick span{color:var(--sea)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.question{grid-template-columns:1fr;row-gap:6px}
+}
+@media(max-width:585px){
+body{font-size:16px}.strip{font-size:12px;line-height:1.25}.strip span{font-size:11px}
+nav{justify-content:space-between;gap:12px}nav a{display:block;font-size:15px;padding:12px 0 10px}nav a span{display:block;font-size:12px;margin-bottom:4px}
+.intro{margin:13px 0 24px}.fields{display:block}.inputs{margin-top:15px}.label{font-size:15px}.value{font-size:17px}
+table{font-size:14px}thead th{font-size:12px}td,th{padding:9px 3px}.summary{display:block}.big{display:block;margin-bottom:4px}
+.buttons{margin-top:15px}button{font-size:14px}.question{margin-top:22px}
+}
+@media(max-width:375px){
+.wrap{padding-inline:13px}nav a{font-size:14px}.funds{font-size:12px}.funds thead th{font-size:11px}.funds td,.funds th{padding-inline:1px}h2{font-size:17px}
+}
+@media print{
+header{background:none;color:var(--ink)}.strip span{color:var(--ink)}
+nav,.buttons,button,input,.ends,summary,footer a{display:none!important}
+section[hidden],details:not([open])>div{display:block!important}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-size:29pt}.intro{font-size:13pt}.split{grid-template-columns:1fr;gap:18px}.fields{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inputs{margin-top:5px}.question{display:block;margin-top:15px;padding:7px 0}.question p{font-size:16pt}.big{font-size:23pt}body,table,details,.method,.hint{font-size:11pt}th,td{padding:5px}.summary{margin-top:10px}
+}
+
+@media(max-width:500px){
+   .split{grid-template-columns:minmax(0,1fr)}
+   nav a{min-width:0;overflow-wrap:anywhere}
+   .funds{font-size:13px}.funds thead th{font-size:12px}
+   .intro,.method,.hint,.verdict,.summary,.question{overflow-wrap:anywhere}
+   .label{flex-wrap:wrap}
+}
+@media(max-width:375px){.funds{font-size:12px}.funds thead th{font-size:11px}}
+td.key,th.key{background:var(--faint);font-weight:700;color:var(--sea)}
+</style>
+</head>
+<body>
+<header><div class="wrap strip"><b>Finanças Quantitativas para Informáticos</b><span>OFICINA 07</span></div></header>
+<main class="wrap">
+<nav aria-label="Experiências"><a href="#replica"><span>01</span>Réplica</a>
+<a href="#iv"><span>02</span>Volatilidade</a>
+<a href="#cabaz"><span>03</span>Cabaz</a>
+</nav><noscript>Abre o ficheiro num navegador com JavaScript ativo para experimentares os três cenários.</noscript>
+<section id="replica" aria-labelledby="replicaTitle" >
+<h1 id="replicaTitle" tabindex="-1">O teu modelo de previsão muda o preço?</h1>
+<p class="intro">A ação vale 100 € e daqui a um ano valerá 120 € ou 80 €. Uma call europeia com exercício a 100 € paga 20 € na subida e zero na descida. É possível negociar frações da ação, emprestar dinheiro e obter crédito à mesma taxa. Não há dividendos.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Duas hipóteses independentes</h2><button class="reset" data-reset="replica">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="prob">Probabilidade física de subida</label><span class="value" id="probOut"></span></div>
+<input type="range" id="prob" min="10" max="95" step="1" value="70"><div class="ends"><span>10%</span><span>95%</span></div></div><div class="inputs"><div class="label"><label for="rate">Taxa anual efetiva</label><span class="value" id="rateOut"></span></div>
+<input type="range" id="rate" min="0" max="15" step="0.5" value="5"><div class="ends"><span>0%</span><span>15%</span></div></div></div>
+<div class="buttons"><button data-set="prob" data-n="55">Subida a 55%</button><button data-set="prob" data-n="70">Subida a 70%</button><button data-set="rate" data-n="0">Juro zero</button></div>
+<p class="quick"><span id="replicaQuick"></span></p>
+<p class="hint">A medida física P descreve o cenário previsto. Em Q, o peso da subida faz a média ponderada da ação coincidir com 100 € capitalizados à taxa sem risco. O peso em Q é (100 × (1 + taxa) − 80) / 40.</p>
+</div>
+<div class="ledger"><h2>Previsão e avaliação</h2>
+<table class="funds" aria-label="Previsão e avaliação"><thead><tr><th scope="col">Medida</th><th scope="col">Subida</th><th scope="col">Ação média</th><th scope="col">Call média</th></tr></thead><tbody id="replicaResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="replicaSum" class="big"></span><span id="replicaSummary"></span></p>
+<p class="verdict" id="replicaMore"></p></div>
+<p class="method">A diferença entre os dois pagamentos da call é 20 €. O preço da ação varia 40 € entre os cenários. Compra meia ação por 50 € e pede emprestado o valor atual de 40 €. A dívida de 40 € no fim deixa exatamente o pagamento da call em ambos os cenários.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>A 5%, altera a previsão de subida de 70% para 55%. Porque é que a réplica continua a custar 11,9048 €?</p>
+<details><summary>Conferir a resposta</summary><div>A média prevista do pagamento desce de 14 € para 11 €. A estratégia de replicação usa os dois preços possíveis, o preço inicial e a taxa. Estes valores não mudaram. Em Q, o peso da subida mantém-se em <strong>62,5%</strong>. O pagamento médio de 12,50 € descontado a 5% reproduz o preço da réplica.</div></details>
+</div></div></section><section id="iv" aria-labelledby="ivTitle" hidden>
+<h1 id="ivTitle" tabindex="-1">Que volatilidade justifica o prémio?</h1>
+<p class="intro">Ação a 100 €, exercício a 80 €, prazo de um ano, juro e dividendos nulos. O modelo de Black–Scholes–Merton converte a volatilidade anual num preço da put europeia. Para inverter essa relação usamos a bisseção.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Preço e hipótese do analista</h2><button class="reset" data-reset="iv">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="quoted">Prémio observado</label><span class="value" id="quotedOut"></span></div>
+<input type="range" id="quoted" min="10" max="500" step="1" value="200"><div class="ends"><span>0,10 €</span><span>5,00 €</span></div></div><div class="inputs"><div class="label"><label for="sigma">Volatilidade proposta</label><span class="value" id="sigmaOut"></span></div>
+<input type="range" id="sigma" min="5" max="45" step="0.5" value="20"><div class="ends"><span>5%</span><span>45%</span></div></div></div>
+<div class="buttons"><button data-set="quoted" data-n="200">Prémio de 2 €</button><button data-set="quoted" data-n="300">Prémio de 3 €</button><button data-set="sigma" data-n="25">Volatilidade de 25%</button></div>
+<p class="quick"><span id="ivQuick"></span></p>
+<p class="hint">A procura começa entre 20% e 30% se esses valores enquadrarem a cotação. Caso contrário usa o intervalo de 5% a 60%. A tabela mostra os primeiros quatro pontos médios de 45 iterações.</p>
+</div>
+<div class="ledger"><h2>Pesquisa da volatilidade implícita</h2>
+<table class="funds" aria-label="Pesquisa da volatilidade implícita"><thead><tr><th scope="col">Passo</th><th scope="col">Teste</th><th scope="col">Preço</th><th scope="col">Alterar</th></tr></thead><tbody id="ivResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="ivSum" class="big"></span><span id="ivSummary"></span></p>
+<p class="verdict" id="ivMore"></p></div>
+<p class="method">Em cada linha, «mínimo» substitui o extremo inferior pelo teste quando o preço fica abaixo do prémio. «Máximo» substitui o extremo superior. A volatilidade implícita reproduz uma cotação no modelo escolhido. Não é uma previsão garantida.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Se o banco pedir 2 € e usares 20%, a diferença face a 1,18593 € prova que a opção está cara?</p>
+<details><summary>Conferir a resposta</summary><div>O valor do modelo depende dos parâmetros. Com <strong>23,8618%</strong> de volatilidade anual, a mesma fórmula produz 2 €. O preço é superior ao calculado com 20%, mas é preciso avaliar a volatilidade adequada e os restantes pressupostos antes de interpretar essa diferença.</div></details>
+</div></div></section><section id="cabaz" aria-labelledby="cabazTitle" hidden>
+<h1 id="cabazTitle" tabindex="-1">Um cêntimo chega para mudar o veredito?</h1>
+<p class="intro">Uma put europeia personalizada cobre o cabaz completo de 100 000 € durante um ano. O prémio é financiado a 2%. Procura o menor preço de exercício, ao cêntimo, que conserva 80 000 € líquidos mesmo que o cabaz termine abaixo do exercício.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Contrato e cenário final</h2><button class="reset" data-reset="cabaz">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="strike">Exercício da put</label><span class="value" id="strikeOut"></span></div>
+<input type="range" id="strike" min="8000000" max="8008000" step="1" value="8004938"><div class="ends"><span>80 000 €</span><span>80 080 €</span></div></div><div class="inputs"><div class="label"><label for="value">Cabaz no fim do ano</label><span class="value" id="valueOut"></span></div>
+<input type="range" id="value" min="10000" max="120000" step="1000" value="60000"><div class="ends"><span>10 000 €</span><span>120 000 €</span></div></div></div>
+<div class="buttons"><button data-set="strike" data-n="8000000">80 000 €</button><button data-set="strike" data-n="8004938">80 049,38 €</button><button data-set="strike" data-n="8004939">80 049,39 €</button><button data-set="value" data-n="110000">Cabaz a 110 000 €</button></div>
+<p class="quick"><span id="cabazQuick"></span></p>
+<p class="hint">O cabaz é composto por 60 000 € de ações, 30 000 € de obrigações e um depósito de 10 000 €. O modelo lognormal do manual assume volatilidades logarítmicas de cerca de 18,36% e 7,68% e correlação próxima de 0,2017. O contrato é integralmente cumprido.</p>
+</div>
+<div class="ledger"><h2>Valor no cenário escolhido</h2>
+<table class="funds" aria-label="Valor no cenário escolhido"><thead><tr><th scope="col">Componente</th><th scope="col">Montante</th></tr></thead><tbody id="cabazResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="cabazSum" class="big"></span><span id="cabazSummary"></span></p>
+<p class="verdict" id="cabazMore"></p></div>
+<p class="method">O modelo calcula o prémio por integração numérica condicionada ao primeiro choque. O mínimo líquido é o exercício menos a dívida final. A verificação usa precisão integral, antes da apresentação em euros. O contrato real poderia prever outras regras de arredondamento.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Porque falha o exercício de 80 049,38 € mesmo quando um extrato com duas casas decimais parece mostrar o mínimo desejado?</p>
+<details><summary>Conferir a resposta</summary><div>Com 80 049,38 €, o mínimo líquido é 79 999,99758 €. O valor ainda está abaixo do objetivo. Ao escolher <strong>80 049,39 €</strong>, o novo prémio também sobe, mas o mínimo passa para 80 000,00741 €. Para verificar a garantia, usa o mínimo contratual e não apenas um cenário favorável.</div></details>
+</div></div></section><footer><span id="source"></span><a id="next" href="#iv">Continuar</a></footer></main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const fmt=(v,d=0)=>Math.abs(v).toFixed(d).replace(/^(\d+)(?=\.|$)/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")).replace(".",",");
+const signed=(v,d,show=false)=>(v<0?"−":show&&v>0?"+":"")+fmt(v,d);
+const eur=(v,d=0,show=false)=>signed(v,d,show)+"\u00a0€";
+const pct=(v,d=2,show=false)=>signed(v,d,show)+"%";
+const n=id=>Number(by(id).value);
+function control(id,label){put(id+"Out",label);by(id).setAttribute("aria-valuetext",label)}
+function result(id,v,label){by(id).className="big "+(v<0?"bad":v>0?"good":"");put(id,label)}
+
+function display(id,rows,big,tag,description,sign=1){
+ const table=by(id+'Result');
+ table.replaceChildren();
+ for(const row of rows){
+   const tr=document.createElement('tr');
+   row.forEach((v,j)=>{const cell=document.createElement(j?'td':'th');if(!j)cell.scope="row";cell.textContent=v;tr.appendChild(cell)});
+   table.appendChild(tr)
+ }
+ result(id+"Sum",sign,big);
+ put(id+'Summary',tag);
+ put(id+'More',description);
+ put(id+'Quick',big+" "+tag);
+}
+
+function phi(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)}
+function N(x){
+ if(x<=-8.3)return 0;if(x>=8.3)return 1;
+ let term=x,sum=x;
+ for(let k=3;k<300;k+=2){term*=x*x/k;const next=sum+term;if(next===sum)break;sum=next}
+ return Math.min(1,Math.max(0,0.5+phi(x)*sum));
+}
+function putPrice(vol){
+ const d1=Math.log(100/80)/vol+vol/2;
+ return 80*N(vol-d1)-100*N(-d1);
+}
+function basketPrice(K){
+ const vx=Math.log1p(.04/1.08**2),vy=Math.log1p(.0064/1.04**2);
+ const L11=Math.sqrt(vx),L21=Math.log1p(.0032/(1.08*1.04))/L11,L22=Math.sqrt(vy-L21*L21);
+ function integrand(z){
+  const H=K-10200-61200*Math.exp(-vx/2+L11*z);
+  if(H<=0)return 0;
+  const B=30600*Math.exp(-L21*L21/2+L21*z),d1=Math.log(B/H)/L22+L22/2;
+  return phi(z)*Math.max(0,H*N(L22-d1)-B*N(-d1))/1.02;
+ }
+ const intervals=1200,step=12/intervals;
+ let sum=integrand(-10)+integrand(2);
+ for(let i=1;i<intervals;i++)sum+=(i%2?4:2)*integrand(-10+i*step);
+ return sum*step/3;
+}
+function runreplica(){
+const p=n('prob')/100,r=n('rate')/100,q=(100*(1+r)-80)/40,B=40/(1+r),price=50-B;
+ control('prob',pct(100*p,0));control('rate',pct(100*r,1));
+ const rows=[['Física P',p],['Avaliação Q',q]].map(([label,v])=>[label,pct(100*v,2),eur(80+40*v,2),eur(20*v,2)]);
+ display('replica',rows,eur(price,4),'de custo da réplica','O empréstimo inicial é de '+eur(B,4)+'. A avaliação em Q dá '+eur(20*q/(1+r),4)+'. Usar diretamente a previsão física e descontar à taxa sem risco daria '+eur(20*p/(1+r),4)+'.');
+}
+function runiv(){
+const quote=n('quoted')/100,sig=n('sigma')/100,model=putPrice(sig);
+ control('quoted',eur(quote,2));control('sigma',pct(100*sig,1));
+ let a=.2,b=.3;if(quote<putPrice(a)||quote>putPrice(b)){a=.05;b=.6}
+ const rows=[];
+ for(let i=1;i<=45;i++){const m=(a+b)/2,v=putPrice(m);if(i<=4)rows.push([i,pct(m*100,3),eur(v,5),v<quote?'Mínimo':'Máximo']);if(v<quote)a=m;else b=m}
+ const iv=(a+b)/2;
+ display('iv',rows,pct(100*iv,4),'de volatilidade implícita','Com a volatilidade proposta de '+pct(sig*100,1)+', a put vale '+eur(model,5)+'. A diferença entre o prémio observado e o modelo é '+eur(quote-model,5,true)+'. Ao usar a volatilidade implícita sem arredondar, a fórmula devolve '+eur(putPrice(iv),5)+'.');
+}
+function runcabaz(){
+const K=n("strike")/100,V=n("value"),premium=basketPrice(K),debt=1.02*premium,floor=K-debt,pay=Math.max(K-V,0),wealth=V+pay-debt;
+ control("strike",eur(K,2));control("value",eur(V));
+ const rows=[["Prémio hoje",eur(premium,5)],["Cabaz final",eur(V)],["Pagamento da put",eur(pay,2)],["Dívida a abater",eur(debt,5)],["Valor líquido final",eur(wealth,5)]];
+ display("cabaz",rows,eur(floor,5),"de mínimo líquido",floor>=80000?"A garantia cobre a meta. A margem é de "+eur(floor-80000,5)+".":"Não há garantia suficiente. No pior caso faltam "+eur(80000-floor,5)+".",floor-80000);
+}
+const pages={replica:[runreplica,"2 e 3","Continuar · Réplica"],iv:[runiv,"12, 13 e 17","Continuar · Volatilidade"],cabaz:[runcabaz,"24 a 27","Continuar · Cabaz"]};
+for(const [id,[update]] of Object.entries(pages)){
+ const section=by(id);
+ section.querySelectorAll("input").forEach(el=>el.addEventListener("input",update));
+ section.querySelector(".reset").addEventListener("click",()=>{
+ section.querySelectorAll("input").forEach(el=>el.value=el.defaultValue);section.querySelector("details").open=false;update();
+ });
+ section.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{by(b.dataset.set).value=b.dataset.n;update()}));
+ update();
+}
+function navigate(focus){
+ const hash=location.hash.slice(1),key=Object.hasOwn(pages,hash)?hash:"replica";
+ const keys=Object.keys(pages),next=keys[(keys.indexOf(key)+1)%keys.length];
+ keys.forEach(id=>by(id).hidden=id!==key);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+key?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ put("source","Capítulo 7, pp. "+pages[key][1]+". Casos fictícios, sem impostos nem comissões.");
+ by("next").href="#"+next;put("next",pages[next][2]);
+ if(focus)by(key).querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+window.addEventListener("load",()=>navigate(false));
+navigate(false);
+</script>
+</body>
+</html>

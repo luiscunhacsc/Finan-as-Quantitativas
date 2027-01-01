@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondego Digital · Oficina 01 · Finanças Quantitativas para Informáticos</title>
+<style>
+:root{color-scheme:light;--ink:#112f40;--paper:#fbf9f1;--sea:#006b64;--brick:#a5401e;--line:#c4cfc7;--faint:#e7f2eb;--secondary:#415963;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:17px;font-size:14px;font-weight:600}
+.strip span{white-space:nowrap;color:#a8e3d2;font-size:13px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;align-items:stretch;gap:clamp(14px,4.7vw,72px);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,42px)}
+nav a{display:flex;align-items:baseline;gap:10px;font-weight:650;font-size:17px;line-height:1.25;color:var(--secondary);text-decoration:none;padding:19px 0 15px;border-bottom:4px solid transparent}
+nav a span{font-size:13px;letter-spacing:.04em}
+nav a[aria-current]{color:var(--sea);border-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(38px,4.5vw,62px)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance;max-width:1000px}
+.intro{font-size:clamp(17px,1.58vw,20px);line-height:1.48;max-width:92ch;margin:15px 0 30px}
+.split{display:grid;grid-template-columns:37% 1fr;gap:clamp(28px,5vw,66px);align-items:start}
+h2{font-size:19px;font-weight:670;letter-spacing:-.02em}
+.controls,.ledger{border-top:2px solid var(--ink);padding-top:15px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inputs{margin-top:21px}
+.label{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:16px;font-weight:600}
+.value{color:var(--sea);font-weight:750;white-space:nowrap;font-size:19px}
+input[type=range]{display:block;cursor:pointer;width:100%;margin:1px 0;height:32px;accent-color:var(--sea)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--secondary)}
+.buttons{margin:19px 0 0;display:flex;flex-wrap:wrap;gap:9px}
+button{color:var(--sea);font:650 15px/1.25 system-ui,sans-serif;cursor:pointer;background:transparent;border:1px solid var(--sea);border-radius:3px;padding:10px 12px}
+button:hover{background:var(--faint)}.reset{border:none;text-decoration:underline;padding:4px 0;font-size:14px;text-underline-offset:4px}
+.quick{display:none}.hint,.method{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:right;vertical-align:baseline;padding:10px 4px 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;font-size:14px;color:var(--secondary)}
+tbody th{font-weight:500}td{white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;margin:17px 0 0;font-weight:650}
+.big{font:500 clamp(33px,3.8vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.good{color:var(--sea)}.bad{color:var(--brick)}
+.verdict{margin-top:9px}
+.question{margin-top:32px;padding:21px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:baseline}
+.question h2{color:var(--brick);font-size:16px}
+.question p{font:500 clamp(22px,2.1vw,28px)/1.25 var(--serif);letter-spacing:-.014em}
+details{margin-top:11px;font-size:16px}
+summary{cursor:pointer;color:var(--sea);font-weight:650;width:fit-content}
+details div{margin-top:8px;max-width:83ch}
+footer{padding:18px 0 30px;margin-top:7px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px;color:var(--secondary)}
+footer a{color:var(--sea);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.split{grid-template-columns:1fr;gap:27px}.quick{display:block;color:var(--ink);font-weight:650;margin-top:12px;line-height:1.55}.quick span{color:var(--sea);white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.question{grid-template-columns:1fr;row-gap:6px}
+}
+@media(max-width:585px){
+body{font-size:16px}.strip{font-size:12px;line-height:1.25}.strip span{font-size:11px}
+nav{justify-content:space-between;gap:12px}nav a{display:block;font-size:15px;padding:12px 0 10px}nav a span{display:block;font-size:12px;margin-bottom:4px}
+.intro{margin:13px 0 24px}.fields{display:block}.inputs{margin-top:15px}.label{font-size:15px}.value{font-size:17px}
+table{font-size:14px}thead th{font-size:12px}td,th{padding:9px 3px}.summary{display:block}.big{display:block;margin-bottom:4px}
+.buttons{margin-top:15px}button{font-size:14px}.question{margin-top:22px}
+}
+@media(max-width:375px){
+.wrap{padding-inline:13px}nav a{font-size:14px}.funds{font-size:12px}.funds thead th{font-size:11px}.funds td,.funds th{padding-inline:1px}h2{font-size:17px}
+}
+@media print{
+header{background:none;color:var(--ink)}.strip span{color:var(--ink)}
+nav,.buttons,button,input,.ends,summary,footer a{display:none!important}
+section[hidden],details:not([open])>div{display:block!important}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-size:29pt}.intro{font-size:13pt}.split{grid-template-columns:1fr;gap:18px}.fields{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inputs{margin-top:5px}.question{display:block;margin-top:15px;padding:7px 0}.question p{font-size:16pt}.big{font-size:23pt}body,table,details,.method,.hint{font-size:11pt}th,td{padding:5px}.summary{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap strip"><b>Finanças Quantitativas para Informáticos</b><span>OFICINA 01</span></div></header>
+<main class="wrap">
+<nav aria-label="Experiências">
+<a href="#venda" aria-current="page"><span>01</span>Venda de ações</a>
+<a href="#projeto"><span>02</span>Valor do projeto</a>
+<a href="#carteira"><span>03</span>Carteira</a>
+</nav>
+<noscript>Para experimentar os três cenários, abre o ficheiro num navegador com JavaScript ativo.</noscript>
+<section id="venda" aria-labelledby="tit1">
+<h1 id="tit1" tabindex="-1">Consegues reunir 10&nbsp;000&nbsp;€ hoje?</h1>
+<p class="intro">A Mondego Digital precisa desse dinheiro para lançar a versão 2. O cliente oferece 10&nbsp;000&nbsp;€ hoje, 11&nbsp;000&nbsp;€ daqui a dois anos ou 100 ações de outra empresa. O último negócio foi a 100,20&nbsp;€ por ação. Quanto consegues receber se venderes já?</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Livro de ordens</h2><button class="reset" data-reset="venda">Repor valores</button></div>
+<div class="fields">
+<div class="inputs"><div class="label"><label for="q">Procura a 100,20&nbsp;€</label><span class="value" id="qOut"></span></div>
+<input type="range" id="q" min="50" max="100" step="1" value="70"><div class="ends"><span>50 ações</span><span>100 ações</span></div></div>
+<div class="inputs"><div class="label"><label for="l">Preço mínimo de venda</label><span class="value" id="lOut"></span></div>
+<input type="range" id="l" min="9900" max="10050" step="10" value="10000"><div class="ends"><span>99,00 €</span><span>100,50 €</span></div></div>
+</div>
+<div class="buttons"><button data-set="l" data-n="9940">Aceitar 99,40 €</button><button data-set="l" data-n="10000">Exigir 100 €</button></div>
+<p class="quick">Ao mercado, <span id="qm"></span>. Com limite, <span id="ql"></span>.</p>
+<p class="hint">Há ainda compradores para 50 ações a 99,40&nbsp;€. O livro mantém-se estável e, neste exercício, podes usar logo o produto da venda. Compara duas ordens alternativas para vender as mesmas 100 ações. O preço mínimo só afeta a ordem limitada.</p>
+</div>
+<div class="ledger">
+<h2>Quanto entra em caixa?</h2>
+<table aria-label="Execução imediata de cada alternativa">
+<thead><tr><th>Ordem</th><th>Vendidas</th><th>Por vender</th><th>Recebes</th></tr></thead>
+<tbody><tr><th scope="row">Ao mercado</th><td>100</td><td>0</td><td id="mkt"></td></tr>
+<tr><th scope="row">Limitada</th><td id="fill"></td><td id="remain"></td><td id="lim"></td></tr></tbody>
+</table>
+<p class="method" id="fillMath"></p>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="gap" class="big"></span><span id="gapText"></span></p>
+<p class="verdict" id="saleDetail"></p></div>
+<p class="method">À taxa anual efetiva de 5%, os 11&nbsp;000&nbsp;€ certos daqui a dois anos valem hoje 11&nbsp;000&nbsp;€ ÷ 1,05² = <strong>9&nbsp;977,32&nbsp;€</strong>. A empresa não pode pedir empréstimos nem usar a reserva. Só a proposta em dinheiro garante os 10&nbsp;000&nbsp;€ imediatos sem depender da execução de uma venda.</p>
+</div>
+</div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Quantas ações têm de encontrar comprador a 100,20&nbsp;€ para a venda ao mercado financiar o lançamento?</p>
+<details><summary>Conferir a resposta</summary><div>São precisas pelo menos <strong>75 ações</strong> ao melhor preço. As outras 25 rendem 99,40&nbsp;€ cada. Cada ação que passa do segundo nível para o primeiro acrescenta 0,80&nbsp;€. Para obter mais 4&nbsp;€ do que no cenário inicial, bastam cinco. Com o limite de 100&nbsp;€, só as 75 ações do primeiro nível encontram comprador, pelo que recebes 7&nbsp;515&nbsp;€.</div></details>
+</div></div>
+</section>
+<section id="projeto" aria-labelledby="tit2" hidden>
+<h1 id="tit2" tabindex="-1">Quanto podes gastar em suporte?</h1>
+<p class="intro">A empresa recebeu os 10&nbsp;000&nbsp;€ em dinheiro. Se investir tudo hoje na versão 2, prevê receber 4&nbsp;000&nbsp;€ líquidos no fim de cada um dos próximos três anos, antes do novo custo de suporte. O cliente acaba de pedir assistência técnica anual.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Condições do contrato</h2><button class="reset" data-reset="projeto">Repor valores</button></div>
+<div class="fields">
+<div class="inputs"><div class="label"><label for="c">Custo anual de suporte</label><span class="value" id="cOut"></span></div>
+<input type="range" id="c" min="0" max="500" step="1" value="0"><div class="ends"><span>0 €</span><span>500 €</span></div></div>
+<div class="inputs"><div class="label"><label for="r">Taxa de atualização anual</label><span class="value" id="rOut"></span></div>
+<input type="range" id="r" min="0" max="150" step="1" value="50"><div class="ends"><span>0%</span><span>15%</span></div></div>
+</div>
+<div class="buttons"><button data-set="c" data-n="350">Suporte de 350 €</button><button data-set="c" data-n="0">Sem suporte</button><button data-set="r" data-n="100">Taxa de 10%</button></div>
+<p class="quick">O VAL é de <span id="qn"></span>.</p>
+<p class="hint">A taxa representa a rendibilidade anual exigida para este risco. Subtrai o suporte aos 4&nbsp;000&nbsp;€ de cada ano. Divide cada fluxo futuro por (1&nbsp;+&nbsp;taxa) elevado ao número de anos até ao recebimento.</p>
+</div>
+<div class="ledger">
+<h2>Valor atual líquido (VAL)</h2>
+<table aria-label="Fluxos de caixa e respetivos valores atuais">
+<thead><tr><th>Data</th><th>Fluxo líquido</th><th>Divisor</th><th>Valor atual</th></tr></thead>
+<tbody><tr><th scope="row">Hoje</th><td>−10&nbsp;000 €</td><td>1</td><td>−10&nbsp;000,00 €</td></tr>
+<tr><th scope="row">Ano 1</th><td id="cf1"></td><td id="pow1"></td><td id="pv1"></td></tr>
+<tr><th scope="row">Ano 2</th><td id="cf2"></td><td id="pow2"></td><td id="pv2"></td></tr>
+<tr><th scope="row">Ano 3</th><td id="cf3"></td><td id="pow3"></td><td id="pv3"></td></tr></tbody>
+</table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span id="npv" class="big"></span><span id="npvLabel"></span></p>
+<p class="verdict" id="threshold"></p></div>
+<p class="method">O VAL soma o investimento inicial, com sinal negativo, e os três recebimentos atualizados. Cada valor é arredondado só para apresentação. O cálculo usa a precisão completa.</p>
+</div>
+</div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Se o suporte custar 350&nbsp;€ por ano e a taxa for 5%, quanto tens de cobrar a mais por ano para cobrir o custo do capital?</p>
+<details><summary>Conferir a resposta</summary><div>O VAL desce para <strong>−60,14&nbsp;€</strong>. O custo anual que o contrato pode absorver é cerca de 327,9144&nbsp;€. Para chegar a um VAL não negativo, cobra pelo menos <strong>22,09&nbsp;€ adicionais por ano</strong>, recebidos nas mesmas datas. O limiar vem da igualdade entre os 10&nbsp;000&nbsp;€ investidos e o valor atual dos três fluxos líquidos.</div></details>
+</div></div>
+</section>
+<section id="carteira" aria-labelledby="tit3" hidden>
+<h1 id="tit3" tabindex="-1">E se o ETF cair 10%?</h1>
+<p class="intro">A carteira de 100&nbsp;000&nbsp;€ é independente do projeto. Começas o ano com 600 unidades de um fundo negociado em bolsa (ETF) a 100&nbsp;€, 30 obrigações a 1&nbsp;000&nbsp;€ e um depósito de 10&nbsp;000&nbsp;€. Antes de mudares o preço do ETF para 90&nbsp;€, tenta prever a perda total.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Um ano depois</h2><button class="reset" data-reset="carteira">Repor valores</button></div>
+<div class="fields">
+<div class="inputs"><div class="label"><label for="p">Preço final do ETF</label><span class="value" id="pOut"></span></div>
+<input type="range" id="p" min="8000" max="12000" step="5" value="10500"><div class="ends"><span>80 €</span><span>120 €</span></div></div>
+<div class="inputs"><div class="label"><label for="i">Inflação anual</label><span class="value" id="iOut"></span></div>
+<input type="range" id="i" min="0" max="100" step="1" value="20"><div class="ends"><span>0%</span><span>10%</span></div></div>
+</div>
+<div class="buttons"><button data-set="p" data-n="9000">ETF a 90 €</button><button data-set="p" data-n="10500">ETF a 105 €</button><button data-set="i" data-n="0">Inflação nula</button></div>
+<p class="quick">Terminas com <span id="qt"></span>. A rendibilidade real é de <span id="qr"></span>.</p>
+<p class="hint">Cada unidade do ETF distribui 2&nbsp;€. As obrigações terminam a 980&nbsp;€ e pagam um cupão de 30&nbsp;€ cada. O depósito rende 200&nbsp;€ de juros. Não há reforços nem levantamentos.</p>
+</div>
+<div class="ledger">
+<h2>Posições e pagamentos</h2>
+<table class="funds" aria-label="Valores das posições antes dos pagamentos e pagamentos recebidos">
+<thead><tr><th>Posição</th><th>Início</th><th>Fim sem<br>pagamentos</th><th>Pagamentos</th></tr></thead>
+<tbody><tr><th scope="row">ETF</th><td>60&nbsp;000 €</td><td id="etf"></td><td>1&nbsp;200 €</td></tr>
+<tr><th scope="row">Obrigações</th><td>30&nbsp;000 €</td><td>29&nbsp;400 €</td><td>900 €</td></tr>
+<tr><th scope="row">Depósito</th><td>10&nbsp;000 €</td><td>10&nbsp;000 €</td><td>200 €</td></tr></tbody>
+<tfoot><tr><th scope="row">Total</th><td>100&nbsp;000 €</td><td id="without"></td><td>2&nbsp;300 €</td></tr></tfoot>
+</table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="final"></span><span id="profit"></span></p>
+<p class="verdict" id="real"></p></div>
+<p class="method">Os preços finais já excluem os pagamentos. Estes entram em dinheiro no fim do ano e contam uma única vez. Para medir o poder de compra, divide o património final por (1&nbsp;+&nbsp;inflação).</p>
+</div>
+</div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com o ETF a 90&nbsp;€, por que razão a carteira perde menos de 10%? E se a inflação subir?</p>
+<details><summary>Conferir a resposta</summary><div>O ETF representa 60% da carteira inicial. A descida de 10&nbsp;€ por unidade retira 6&nbsp;000&nbsp;€, mas a distribuição repõe 1&nbsp;200&nbsp;€. As obrigações ganham 300&nbsp;€ incluindo os cupões, e o depósito rende 200&nbsp;€. A perda líquida é de <strong>4&nbsp;300&nbsp;€ (4,30%)</strong>. Com inflação de 2%, os 95&nbsp;700&nbsp;€ finais equivalem a 93&nbsp;823,53&nbsp;€ do início do ano. Se a inflação subir, os mesmos euros compram ainda menos.</div></details>
+</div></div>
+</section>
+<footer><span id="source"></span><a id="next" href="#projeto">Explorar o valor do projeto</a></footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const fmt=(v,d=0)=>Math.abs(v).toFixed(d).replace(/^(\d+)(?=\.|$)/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")).replace(".",",");
+const signed=(v,d,show=false)=>(v<0?"−":show&&v>0?"+":"")+fmt(v,d);
+const eur=(v,d=0,show=false)=>signed(v,d,show)+"\u00a0€";
+const pct=(v,d=2,show=false)=>signed(v,d,show)+"%";
+const n=id=>Number(by(id).value);
+function control(id,label){put(id+"Out",label);by(id).setAttribute("aria-valuetext",label)}
+function result(id,v,label){by(id).className="big "+(v<0?"bad":v>0?"good":"");put(id,label)}
+function sale(){
+ const q=n("q"),l=n("l"),q1=l<=10020?q:0,q2=l<=9940?100-q:0,
+ market=q*10020+(100-q)*9940,limited=q1*10020+q2*9940,gap=market-1000000;
+ control("q",q+" ações");control("l",eur(l/100,2));
+ put("qm",eur(market/100,2));put("ql",eur(limited/100,2));put("mkt",eur(market/100,2));put("fill",q1+q2);put("remain",100-q1-q2);put("lim",eur(limited/100,2));
+ put("fillMath","Ao mercado, vendes "+q+" ações a 100,20 €"+(100-q>0?" e "+(100-q)+" a 99,40 €":"")+". Em média, recebes "+eur(market/10000,4)+" por ação.");
+ result("gap",gap,eur(Math.abs(gap)/100,2));put("gapText",gap<0?"em falta na venda ao mercado":gap>0?"de sobra na venda ao mercado":"de diferença na venda ao mercado");
+ put("saleDetail",limited>=1000000?"Ambas as ordens permitem pagar o lançamento agora.":gap>=0?"A venda ao mercado cobre o investimento. A ordem limitada deixa "+eur((1000000-limited)/100,2)+" por financiar.":"Nenhuma das ordens cobre o investimento. Com o limite escolhido, faltam "+eur((1000000-limited)/100,2)+".");
+}
+function project(){
+ const c=n("c"),r=n("r")/1000,cf=4000-c;
+ control("c",eur(c));control("r",pct(r*100,1));
+ let factor=0;
+ for(let j=1;j<=3;j++){
+  const divisor=(1+r)**j;factor+=1/divisor;
+  put("cf"+j,eur(cf));put("pow"+j,fmt(1+r,3)+["","", "²", "³"][j]);put("pv"+j,eur(cf/divisor,2));
+ }
+ const npv=cf*factor-10000,limit=4000-10000/factor;
+ put("qn",eur(npv,2,true));result("npv",npv,eur(npv,2,true));put("npvLabel",npv>0?"de valor criado hoje":npv<0?"de valor atual líquido":"de valor atual líquido");
+ put("threshold",limit<0?"Mesmo sem suporte, o projeto fica abaixo da rendibilidade exigida. Precisaria de mais "+eur(Math.ceil(-limit*100)/100,2)+" por ano antes de suportar qualquer custo adicional.":"A esta taxa, o VAL é zero com um custo anual de aproximadamente "+eur(limit,2)+". "+(npv>0?"O custo escolhido deixa margem para remunerar o capital à taxa exigida.":npv<0?"O custo escolhido excede esse limiar.":"O projeto remunera exatamente o capital à taxa exigida."));
+}
+function portfolio(){
+ const p=n("p"),i=n("i")/1000,etf=6*p,without=etf+39400,total=without+2300,real=total/(1+i);
+ control("p",eur(p/100,2));control("i",pct(100*i,1));
+ put("qt",eur(total));put("qr",pct((real-100000)/1000,4,true));put("etf",eur(etf));put("without",eur(without));result("final",total-100000,eur(total));
+ put("profit","Rendibilidade nominal de "+pct((total-100000)/1000,2,true));
+ put("real","Com inflação de "+pct(i*100,1)+", o valor final equivale a "+eur(real,2)+" do início do ano. A rendibilidade real é de "+pct((real-100000)/1000,4,true)+".");
+}
+const pages={venda:[sale,"4, 6 e 7","Explorar a venda de ações"],projeto:[project,"7 e 8","Explorar o valor do projeto"],carteira:[portfolio,"11 e 12","Explorar a carteira"]};
+for(const [id,[update]] of Object.entries(pages)){
+ const section=by(id);
+ section.querySelectorAll("input").forEach(el=>el.addEventListener("input",update));
+ section.querySelector(".reset").addEventListener("click",()=>{
+ section.querySelectorAll("input").forEach(el=>el.value=el.defaultValue);section.querySelector("details").open=false;update();
+ });
+ section.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{by(b.dataset.set).value=b.dataset.n;update()}));
+ update();
+}
+function navigate(focus){
+ const hash=location.hash.slice(1),key=Object.hasOwn(pages,hash)?hash:"venda";
+ const keys=Object.keys(pages),next=keys[(keys.indexOf(key)+1)%keys.length];
+ keys.forEach(id=>by(id).hidden=id!==key);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+key?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ put("source","Capítulo 1, pp. "+pages[key][1]+". Casos fictícios, sem impostos nem comissões.");
+ by("next").href="#"+next;put("next",pages[next][2]);
+ if(focus)by(key).querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+window.addEventListener("load",()=>navigate(false));
+navigate(false);
+</script>
+</body>
+</html>

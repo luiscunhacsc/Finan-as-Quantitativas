@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto pode correr mal? · Oficina 09 · Finanças Quantitativas para Informáticos</title>
+<style>
+:root{color-scheme:light;--ink:#112f40;--paper:#fbf9f1;--sea:#006b64;--brick:#a5401e;--line:#c4cfc7;--faint:#e7f2eb;--secondary:#415963;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:17px;font-size:14px;font-weight:600}
+.strip span{white-space:nowrap;color:#a8e3d2;font-size:13px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;align-items:stretch;gap:clamp(14px,4.7vw,72px);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,42px)}
+nav a{display:flex;align-items:baseline;gap:10px;font-weight:650;font-size:17px;line-height:1.25;color:var(--secondary);text-decoration:none;padding:19px 0 15px;border-bottom:4px solid transparent}
+nav a span{font-size:13px;letter-spacing:.04em}
+nav a[aria-current]{color:var(--sea);border-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(38px,4.5vw,62px)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance;max-width:1000px}
+.intro{font-size:clamp(17px,1.58vw,20px);line-height:1.48;max-width:92ch;margin:15px 0 30px}
+.split{display:grid;grid-template-columns:37% 1fr;gap:clamp(28px,5vw,66px);align-items:start}
+h2{font-size:19px;font-weight:670;letter-spacing:-.02em}
+.controls,.ledger{border-top:2px solid var(--ink);padding-top:15px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inputs{margin-top:21px}
+.label{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:16px;font-weight:600}
+.value{color:var(--sea);font-weight:750;white-space:nowrap;font-size:19px}
+input[type=range]{display:block;cursor:pointer;width:100%;margin:1px 0;height:32px;accent-color:var(--sea)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--secondary)}
+.buttons{margin:19px 0 0;display:flex;flex-wrap:wrap;gap:9px}
+button{color:var(--sea);font:650 15px/1.25 system-ui,sans-serif;cursor:pointer;background:transparent;border:1px solid var(--sea);border-radius:3px;padding:10px 12px}
+button:hover{background:var(--faint)}.reset{border:none;text-decoration:underline;padding:4px 0;font-size:14px;text-underline-offset:4px}
+.quick{display:none}.hint,.method{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:right;vertical-align:baseline;padding:10px 4px 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;font-size:14px;color:var(--secondary)}
+tbody th{font-weight:500}td{white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;margin:17px 0 0;font-weight:650}
+.big{font:500 clamp(33px,3.8vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.good{color:var(--sea)}.bad{color:var(--brick)}
+.verdict{margin-top:9px}
+.question{margin-top:32px;padding:21px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:baseline}
+.question h2{color:var(--brick);font-size:16px}
+.question p{font:500 clamp(22px,2.1vw,28px)/1.25 var(--serif);letter-spacing:-.014em}
+details{margin-top:11px;font-size:16px}
+summary{cursor:pointer;color:var(--sea);font-weight:650;width:fit-content}
+details div{margin-top:8px;max-width:83ch}
+footer{padding:18px 0 30px;margin-top:7px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px;color:var(--secondary)}
+footer a{color:var(--sea);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.split{grid-template-columns:1fr;gap:27px}.quick{display:block;color:var(--ink);font-weight:650;margin-top:12px;line-height:1.55}.quick span{color:var(--sea);white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.question{grid-template-columns:1fr;row-gap:6px}
+}
+@media(max-width:585px){
+body{font-size:16px}.strip{font-size:12px;line-height:1.25}.strip span{font-size:11px}
+nav{justify-content:space-between;gap:12px}nav a{display:block;font-size:15px;padding:12px 0 10px}nav a span{display:block;font-size:12px;margin-bottom:4px}
+.intro{margin:13px 0 24px}.fields{display:block}.inputs{margin-top:15px}.label{font-size:15px}.value{font-size:17px}
+table{font-size:14px}thead th{font-size:12px}td,th{padding:9px 3px}.summary{display:block}.big{display:block;margin-bottom:4px}
+.buttons{margin-top:15px}button{font-size:14px}.question{margin-top:22px}
+}
+@media(max-width:375px){
+.wrap{padding-inline:13px}nav a{font-size:14px}.funds{font-size:12px}.funds thead th{font-size:11px}.funds td,.funds th{padding-inline:1px}h2{font-size:17px}
+}
+@media print{
+header{background:none;color:var(--ink)}.strip span{color:var(--ink)}
+nav,.buttons,button,input,.ends,summary,footer a{display:none!important}
+section[hidden],details:not([open])>div{display:block!important}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-size:29pt}.intro{font-size:13pt}.split{grid-template-columns:1fr;gap:18px}.fields{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inputs{margin-top:5px}.question{display:block;margin-top:15px;padding:7px 0}.question p{font-size:16pt}.big{font-size:23pt}body,table,details,.method,.hint{font-size:11pt}th,td{padding:5px}.summary{margin-top:10px}
+}
+.value{flex-shrink:0} .label{flex-wrap:wrap}nav a{min-width:0;overflow-wrap:anywhere} table{width:100%;table-layout:auto}.big{font-variant-numeric:tabular-nums} .method strong,.verdict strong{color:var(--ink)} @media (max-width:520px){h1{font-size:clamp(28px,8.5vw,41px);overflow-wrap:anywhere} th{overflow-wrap:anywhere} .big{font-size:30px} nav a{font-size:14px} table{font-size:13px}} @media (max-width:370px){table{font-size:12px} th,td{padding-inline:1px} thead th{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap strip"><b>Finanças Quantitativas para Informáticos</b><span>OFICINA 09</span></div></header>
+<main class="wrap">
+<nav aria-label="Experiências">
+<a href="#cauda"><span>01</span>Piores perdas</a>
+<a href="#reserva"><span>02</span>Reserva</a>
+<a href="#choque"><span>03</span>Teste de esforço</a>
+</nav><noscript>Para experimentar os três cenários, abre o ficheiro num navegador com JavaScript ativo.</noscript>
+<section id="cauda" aria-labelledby="tit1">
+<h1 id="tit1" tabindex="-1">Quanto pesa meio cenário?</h1>
+<p class="intro">Ordena dez perdas anuais com a mesma probabilidade. Valores negativos representam ganhos. Altera a pior perda e observa se o limiar do risco e a média dos piores casos reagem da mesma forma.</p>
+<div class="split"><div class="controls"><div class="headrow"><h2>Distribuição de perdas</h2><button class="reset" data-reset="cauda">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="alfa">Nível de confiança</label><span class="value" id="alfaOut"></span></div><input type="range" id="alfa" min="60" max="99" step="1" value="85"><div class="ends"><span>60%</span><span>99%</span></div></div><div class="inputs"><div class="label"><label for="worst">Pior perda</label><span class="value" id="worstOut"></span></div><input type="range" id="worst" min="8000" max="40000" step="1000" value="20000"><div class="ends"><span>8 000 €</span><span>40 000 €</span></div></div></div><div class="buttons"><button data-set="alfa" data-n="80">Cauda de 20%</button><button data-set="alfa" data-n="85">Cauda de 15%</button><button data-set="worst" data-n="40000">Duplicar a perda inicial</button></div>
+<p class="quick" id="quick1"></p><p class="hint">Cada linha tem 10% de probabilidade. O VaR é o menor valor que deixa pelo menos a percentagem escolhida das perdas iguais ou abaixo dele. O ES é a perda média na fração mais desfavorável.</p></div>
+<div class="ledger"><h2>Da pior perda para a melhor</h2>
+<table aria-label="Da pior perda para a melhor"><thead><tr><th scope="col">Ordem</th><th scope="col">Perda</th><th scope="col">Peso usado na cauda</th></tr></thead><tbody id="lines1"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big1"></span><span id="label1"></span></p><p class="verdict" id="text1"></p></div>
+<p class="method">A última coluna mostra a parcela da probabilidade total usada em cada linha. Para obter o Expected Shortfall (ES), soma os produtos das perdas pelos pesos apresentados e divide pela soma desses pesos. Em caso de empate, qualquer distribuição do peso entre valores iguais dá a mesma média.</p></div></div>
+<div class="question"><h2>Experimenta</h2><div><p>Com 85% de confiança e a pior perda de 20 000 €, porque é que a média dos casos estritamente acima do VaR dá o resultado errado?</p><details><summary>Conferir a resposta</summary><div>Esse filtro retém apenas 10%, mas precisamos de 15%. Somamos 10% de 20 000 € e 5% de 8 000 € e dividimos por 15%. O resultado é <strong>16 000 €</strong>.</div></details></div></div>
+</section>
+<section id="reserva" aria-labelledby="tit2" hidden>
+<h1 id="tit2" tabindex="-1">A seguradora conseguiu pagar a tempo?</h1>
+<p class="intro">Entram 1 000 € no fim de cada mês. Há uma indemnização de 8 000 € a pagar imediatamente depois de recebido o prémio do mês escolhido. A reserva começa com 5 000 €. Experimenta antecipar o pagamento.</p>
+<div class="split"><div class="controls"><div class="headrow"><h2>Calendário de tesouraria</h2><button class="reset" data-reset="reserva">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="capital">Capital inicial</label><span class="value" id="capitalOut"></span></div><input type="range" id="capital" min="0" max="10000" step="100" value="5000"><div class="ends"><span>0 €</span><span>10 000 €</span></div></div><div class="inputs"><div class="label"><label for="month">Mês do sinistro</label><span class="value" id="monthOut"></span></div><input type="range" id="month" min="1" max="12" step="1" value="2"><div class="ends"><span>Janeiro</span><span>Dezembro</span></div></div></div><div class="buttons"><button data-set="month" data-n="2">Fevereiro</button><button data-set="month" data-n="3">Março</button><button data-set="month" data-n="11">Novembro</button><button data-set="capital" data-n="6000">Reservar 6 000 €</button></div>
+<p class="quick" id="quick2"></p><p class="hint">Neste percurso fictício, a primeira reserva estritamente negativa marca a ruína. Um saldo igual a zero ainda cumpre o pagamento. Depois da primeira falha, os valores mostram a continuação matemática sem custos de financiamento.</p></div>
+<div class="ledger"><h2>Reserva no fim de cada mês</h2>
+<table aria-label="Reserva no fim de cada mês"><thead><tr><th scope="col">Mês</th><th scope="col">Indemnização</th><th scope="col">Reserva</th></tr></thead><tbody id="lines2"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big2"></span><span id="label2"></span></p><p class="verdict" id="text2"></p></div>
+<p class="method">A reserva em cada mês é o capital inicial mais os prémios acumulados, menos as indemnizações já liquidadas. Este exercício mostra um percurso concreto. Para estimar a probabilidade de ruína seria necessário um modelo dos tempos e dos custos dos sinistros.</p></div></div>
+<div class="question"><h2>Experimenta</h2><div><p>Com 5 000 € iniciais, qual é o primeiro mês em que podes liquidar os 8 000 € sem défice?</p><details><summary>Conferir a resposta</summary><div>Em <strong>março</strong>, a reserva chega exatamente a 8 000 € antes do pagamento. Em fevereiro falta dinheiro, mesmo que o saldo calculado para dezembro seja positivo. Com 6 000 € iniciais, fevereiro já é suficiente.</div></details></div></div>
+</section>
+<section id="choque" aria-labelledby="tit3" hidden>
+<h1 id="tit3" tabindex="-1">Onde fica o limite de perda?</h1>
+<p class="intro">A empresa tolera uma perda instantânea de 20 000 €. As posições iniciais são 60 000 € em ações, 30 000 € em obrigações e 10 000 € num depósito. Mantém o depósito constante e escolhe as quedas dos dois mercados.</p>
+<div class="split"><div class="controls"><div class="headrow"><h2>Quedas simultâneas</h2><button class="reset" data-reset="choque">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="stocks">Queda das ações</label><span class="value" id="stocksOut"></span></div><input type="range" id="stocks" min="0" max="5000" step="1" value="3500"><div class="ends"><span>0%</span><span>50%</span></div></div><div class="inputs"><div class="label"><label for="bonds">Queda das obrigações</label><span class="value" id="bondsOut"></span></div><input type="range" id="bonds" min="0" max="3000" step="1" value="1000"><div class="ends"><span>0%</span><span>30%</span></div></div></div><div class="buttons"><button data-set="stocks" data-n="2833">Ações −28,33%</button><button data-set="stocks" data-n="2834">Ações −28,34%</button><button data-set="stocks" data-n="3500">Ações −35%</button><button data-set="bonds" data-n="0">Obrigações estáveis</button></div>
+<p class="quick" id="quick3"></p><p class="hint">Os controlos mostram a dimensão positiva das quedas. O teste não acrescenta cupões nem dividendos de períodos futuros. Um cenário mede consequências sob hipóteses escolhidas, sem estimar a frequência dessas hipóteses.</p></div>
+<div class="ledger"><h2>Reavaliação da carteira</h2>
+<table aria-label="Reavaliação da carteira"><thead><tr><th scope="col">Ativo</th><th scope="col">Perda</th><th scope="col">Valor final</th></tr></thead><tbody id="lines3"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big3"></span><span id="label3"></span></p><p class="verdict" id="text3"></p></div>
+<p class="method">Para inverter o teste, subtrai a perda das obrigações aos 20 000 € tolerados. Divide o que resta por 60 000 €. A fronteira exata pode ficar entre dois valores do controlo.</p></div></div>
+<div class="question"><h2>Experimenta</h2><div><p>Com as obrigações a perder 10%, porque é que uma queda das ações de 28,34% é diferente de uma de 28,33%?</p><details><summary>Conferir a resposta</summary><div>A fronteira está em <strong>28,3333…%</strong>. Com uma queda de 28,33% perdes 19 998 € e ainda tens 2 € de margem. Com 28,34%, a perda sobe para 20 004 € e ultrapassa o limite em 4 €.</div></details></div></div>
+</section><footer><span id="source"></span><a id="next" href="#reserva">Explorar o valor do projeto</a></footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const fmt=(v,d=0)=>Math.abs(v).toFixed(d).replace(/^(\d+)(?=\.|$)/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")).replace(".",",");
+const signed=(v,d,show=false)=>(v<0?"−":show&&v>0?"+":"")+fmt(v,d);
+const eur=(v,d=0,show=false)=>signed(v,d,show)+"\u00a0€";
+const pct=(v,d=2,show=false)=>signed(v,d,show)+"%";
+const n=id=>Number(by(id).value);
+function control(id,label){put(id+"Out",label);by(id).setAttribute("aria-valuetext",label)}
+function result(id,v,label){by(id).className="big "+(v<0?"bad":v>0?"good":"");put(id,label)}
+function draw(i,rows,amount,label,description,color=0){
+ by("lines"+i).innerHTML=rows.map(([key,...a])=>'<tr><th scope="row">'+key+'</th>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ result("big"+i,color,amount);put("label"+i,label);put("text"+i,description);put("quick"+i,amount+" "+label);
+}
+function calc1(){
+const a=n("alfa"),w=n("worst"),x=[-4000,-2000,0,1000,1000,2000,3000,4000,8000,w],q=x[Math.ceil(a/10)-1],c=100-a;
+control("alfa",pct(a,0));control("worst",eur(w));let sum=0;
+const rows=x.slice().reverse().map((loss,i)=>{const weight=Math.max(0,Math.min(10,c-10*i));sum+=loss*weight;return [String(i+1)+".ª",eur(loss),pct(weight,0)]});
+draw(1,rows,eur(sum/c,2),"de perda média na cauda","O VaR a "+pct(a,0)+" é "+eur(q)+". A cauda ocupa "+pct(c,0)+" da probabilidade, o equivalente a "+fmt(c/10,1)+(c===10?" cenário.":" cenários."));
+}
+
+function calc2(){
+const m=n("month"),u=n("capital"),months="Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro".split(" ");control("capital",eur(u));control("month",months[m-1]);let saldo=u,low=u,first="";
+const rows=months.map((name,i)=>{const claim=i+1===m?8000:0;saldo+=1000-claim;low=Math.min(low,saldo);if(!first&&saldo<0)first=name.toLowerCase();return [name,eur(claim),eur(saldo)]});
+draw(2,rows,eur(low),"de saldo mínimo, incluindo o início",(first?"O primeiro défice surge em "+first+".":"Todos os pagamentos cabem na reserva.")+" O saldo final calculado é "+eur(saldo)+". O capital inicial mínimo para este calendário é "+eur(Math.max(8000-1000*m,0))+".",first?-1:1);
+}
+
+function calc3(){
+const s=n("stocks"),b=n("bonds"),x=6*s,y=3*b,loss=x+y,left=20000-loss,t=(20000-y)/600;
+control("stocks",pct(s/100));control("bonds",pct(b/100));
+draw(3,[["Ações",eur(x),eur(60000-x)],["Obrigações",eur(y),eur(30000-y)],["Depósito",eur(0),eur(10000)],["Total",eur(loss),eur(100000-loss)]],eur(Math.abs(left)),left<0?"acima do limite":left>0?"de margem disponível":"de margem, no limite","Com a queda indicada nas obrigações, a fronteira para a queda acionista é de aproximadamente "+pct(t,4)+". A perda total representa "+pct(loss/1000,3)+" do capital inicial.",left);
+}
+
+const pages={cauda:[calc1,"3 a 5","Piores perdas"],reserva:[calc2,"19, 20 e 23","Reserva"],choque:[calc3,"25 e 26","Teste de esforço"]};
+for(const [id,[update]] of Object.entries(pages)){
+ const section=by(id);
+ section.querySelectorAll("input").forEach(el=>el.addEventListener("input",update));
+ section.querySelector(".reset").addEventListener("click",()=>{
+ section.querySelectorAll("input").forEach(el=>el.value=el.defaultValue);section.querySelector("details").open=false;update();
+ });
+ section.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{by(b.dataset.set).value=b.dataset.n;update()}));
+ update();
+}
+function navigate(focus){
+ const hash=location.hash.slice(1),key=Object.hasOwn(pages,hash)?hash:"cauda";
+ const keys=Object.keys(pages),next=keys[(keys.indexOf(key)+1)%keys.length];
+ keys.forEach(id=>by(id).hidden=id!==key);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+key?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ put("source","Capítulo 9, pp. "+pages[key][1]+". Exercícios didáticos. Valores arredondados para apresentação.");
+ by("next").href="#"+next;put("next","Continuar para "+pages[next][2].toLowerCase());
+ if(focus)by(key).querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+window.addEventListener("load",()=>navigate(false));
+navigate(false);
+</script>
+</body>
+</html>

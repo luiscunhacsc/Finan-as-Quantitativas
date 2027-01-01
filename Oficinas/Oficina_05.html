@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O alerta de venda · Oficina 05 · Finanças Quantitativas para Informáticos</title>
+<style>
+:root{color-scheme:light;--ink:#112f40;--paper:#fbf9f1;--sea:#006b64;--brick:#a5401e;--line:#c4cfc7;--faint:#e7f2eb;--secondary:#415963;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:17px;font-size:14px;font-weight:600}
+.strip span{white-space:nowrap;color:#a8e3d2;font-size:13px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;align-items:stretch;gap:clamp(14px,4.7vw,72px);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,42px)}
+nav a{display:flex;align-items:baseline;gap:10px;font-weight:650;font-size:17px;line-height:1.25;color:var(--secondary);text-decoration:none;padding:19px 0 15px;border-bottom:4px solid transparent}
+nav a span{font-size:13px;letter-spacing:.04em}
+nav a[aria-current]{color:var(--sea);border-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(38px,4.5vw,62px)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance;max-width:1000px}
+.intro{font-size:clamp(17px,1.58vw,20px);line-height:1.48;max-width:92ch;margin:15px 0 30px}
+.split{display:grid;grid-template-columns:37% 1fr;gap:clamp(28px,5vw,66px);align-items:start}
+h2{font-size:19px;font-weight:670;letter-spacing:-.02em}
+.controls,.ledger{border-top:2px solid var(--ink);padding-top:15px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inputs{margin-top:21px}
+.label{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:16px;font-weight:600}
+.value{color:var(--sea);font-weight:750;white-space:nowrap;font-size:19px}
+input[type=range]{display:block;cursor:pointer;width:100%;margin:1px 0;height:32px;accent-color:var(--sea)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--secondary)}
+.buttons{margin:19px 0 0;display:flex;flex-wrap:wrap;gap:9px}
+button{color:var(--sea);font:650 15px/1.25 system-ui,sans-serif;cursor:pointer;background:transparent;border:1px solid var(--sea);border-radius:3px;padding:10px 12px}
+button:hover{background:var(--faint)}.reset{border:none;text-decoration:underline;padding:4px 0;font-size:14px;text-underline-offset:4px}
+.quick{display:none}.hint,.method{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:right;vertical-align:baseline;padding:10px 4px 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;font-size:14px;color:var(--secondary)}
+tbody th{font-weight:500}td{white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;margin:17px 0 0;font-weight:650}
+.big{font:500 clamp(33px,3.8vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.good{color:var(--sea)}.bad{color:var(--brick)}
+.verdict{margin-top:9px}
+.question{margin-top:32px;padding:21px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:baseline}
+.question h2{color:var(--brick);font-size:16px}
+.question p{font:500 clamp(22px,2.1vw,28px)/1.25 var(--serif);letter-spacing:-.014em}
+details{margin-top:11px;font-size:16px}
+summary{cursor:pointer;color:var(--sea);font-weight:650;width:fit-content}
+details div{margin-top:8px;max-width:83ch}
+footer{padding:18px 0 30px;margin-top:7px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px;color:var(--secondary)}
+footer a{color:var(--sea);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.split{grid-template-columns:1fr;gap:27px}.quick{display:block;color:var(--ink);font-weight:650;margin-top:12px;line-height:1.55}.quick span{color:var(--sea)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.question{grid-template-columns:1fr;row-gap:6px}
+}
+@media(max-width:585px){
+body{font-size:16px}.strip{font-size:12px;line-height:1.25}.strip span{font-size:11px}
+nav{justify-content:space-between;gap:12px}nav a{display:block;font-size:15px;padding:12px 0 10px}nav a span{display:block;font-size:12px;margin-bottom:4px}
+.intro{margin:13px 0 24px}.fields{display:block}.inputs{margin-top:15px}.label{font-size:15px}.value{font-size:17px}
+table{font-size:14px}thead th{font-size:12px}td,th{padding:9px 3px}.summary{display:block}.big{display:block;margin-bottom:4px}
+.buttons{margin-top:15px}button{font-size:14px}.question{margin-top:22px}
+}
+@media(max-width:375px){
+.wrap{padding-inline:13px}nav a{font-size:14px}.funds{font-size:12px}.funds thead th{font-size:11px}.funds td,.funds th{padding-inline:1px}h2{font-size:17px}
+}
+@media print{
+header{background:none;color:var(--ink)}.strip span{color:var(--ink)}
+nav,.buttons,button,input,.ends,summary,footer a{display:none!important}
+section[hidden],details:not([open])>div{display:block!important}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-size:29pt}.intro{font-size:13pt}.split{grid-template-columns:1fr;gap:18px}.fields{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inputs{margin-top:5px}.question{display:block;margin-top:15px;padding:7px 0}.question p{font-size:16pt}.big{font-size:23pt}body,table,details,.method,.hint{font-size:11pt}th,td{padding:5px}.summary{margin-top:10px}
+}
+
+@media(max-width:500px){
+   .split{grid-template-columns:minmax(0,1fr)}
+   nav a{min-width:0;overflow-wrap:anywhere}
+   .funds{font-size:13px}.funds thead th{font-size:12px}
+   .intro,.method,.hint,.verdict,.summary,.question{overflow-wrap:anywhere}
+   .label{flex-wrap:wrap}
+}
+@media(max-width:375px){.funds{font-size:12px}.funds thead th{font-size:11px}}
+td.key,th.key{background:var(--faint);font-weight:700;color:var(--sea)}
+</style>
+</head>
+<body>
+<header><div class="wrap strip"><b>Finanças Quantitativas para Informáticos</b><span>OFICINA 05</span></div></header>
+<main class="wrap">
+<nav aria-label="Experiências"><a href="#alerta"><span>01</span>Alerta</a>
+<a href="#ito"><span>02</span>Passos de Itô</a>
+<a href="#precisao"><span>03</span>Simulação</a>
+</nav><noscript>Abre o ficheiro num navegador com JavaScript ativo para experimentares os três cenários.</noscript>
+<section id="alerta" aria-labelledby="alertaTitle" >
+<h1 id="alertaTitle" tabindex="-1">O alerta disparou a tempo?</h1>
+<p class="intro">Os clientes A e B começaram com um ativo a 100 € e viram o preço fechar em 105 € ao fim de quatro sessões. O programa devia enviar um alerta ao primeiro fecho igual ou inferior ao limite. Muda as datas de controlo e procura uma falha.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Vigilância dos fechos</h2><button class="reset" data-reset="alerta">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="lim">Limite</label><span class="value" id="limOut"></span></div>
+<input type="range" id="lim" min="65" max="95" step="1" value="80"><div class="ends"><span>65 €</span><span>95 €</span></div></div><div class="inputs"><div class="label"><label for="grid">Frequência</label><span class="value" id="gridOut"></span></div>
+<input type="range" id="grid" min="0" max="2" step="1" value="2"><div class="ends"><span>Só o último</span><span>Todos</span></div></div></div>
+<div class="buttons"><button data-set="grid" data-n="0">Só o último</button><button data-set="grid" data-n="1">Fechos 2 e 4</button><button data-set="grid" data-n="2">Todos</button><button data-set="lim" data-n="78">Limite de 78 €</button></div>
+<p class="quick"><span id="alertaQuick"></span></p>
+<p class="hint">Observamos os preços mesmo depois de emitir o alerta. Este exercício testa a deteção da condição. O preço de execução de uma venda dependeria do mercado.</p>
+</div>
+<div class="ledger"><h2>Preços em cada sessão</h2>
+<table class="funds" aria-label="Preços em cada sessão"><thead><tr><th scope="col">Fecho</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Controlo</th></tr></thead><tbody id="alertaResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="alertaSum" class="big"></span><span id="alertaSummary"></span></p>
+<p class="verdict" id="alertaMore"></p></div>
+<p class="method">O programa conserva a primeira data em que o preço observado é menor ou igual ao limite. Se nunca for esse o caso, devolve um valor nulo. Conservar só o mínimo seria suficiente para detetar o evento, mas perderias a data.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com um limite de 78 €, que teste revela o erro de escrever «menor que» em vez de «menor ou igual a»?</p>
+<details><summary>Conferir a resposta</summary><div>Observa todos os fechos. Em A, o segundo preço é <strong>exatamente 78 €</strong>. A regra correta dispara nesse momento. Se a condição for estrita, toda a sequência passa sem alerta. Em B, o mínimo de 83 € mantém o alerta inativo.</div></details>
+</div></div></section><section id="ito" aria-labelledby="itoTitle" hidden>
+<h1 id="itoTitle" tabindex="-1">Como perdes se acabas onde começaste?</h1>
+<p class="intro">Um passeio começa em zero. Cada uma das quatro variações vale +0,5 ou −0,5. O ganho de cada passo é a posição multiplicada pela variação. Muda o momento em que escolhes a posição e compara o resultado.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Posição e percurso</h2><button class="reset" data-reset="ito">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="seq">Sequência</label><span class="value" id="seqOut"></span></div>
+<input type="range" id="seq" min="0" max="3" step="1" value="0"><div class="ends"><span>Duas subidas iniciais</span><span>Sempre a subir</span></div></div><div class="inputs"><div class="label"><label for="moment">Posição igual ao nível</label><span class="value" id="momentOut"></span></div>
+<input type="range" id="moment" min="0" max="2" step="1" value="0"><div class="ends"><span>No início</span><span>No fim</span></div></div></div>
+<div class="buttons"><button data-set="moment" data-n="0">Início</button><button data-set="moment" data-n="1">Média dos extremos</button><button data-set="moment" data-n="2">Fim</button><button data-set="seq" data-n="1">Inverter os sinais</button></div>
+<p class="quick"><span id="itoQuick"></span></p>
+<p class="hint">Este passeio discreto ilustra a álgebra do integral de Itô. Na decisão tomada antes do movimento, a posição é o nível de partida desse passo. A posição pode ser negativa.</p>
+</div>
+<div class="ledger"><h2>Movimentos e ganhos em unidades</h2>
+<table class="funds" aria-label="Movimentos e ganhos em unidades"><thead><tr><th scope="col">Passo</th><th scope="col">Variação</th><th scope="col">Posição</th><th scope="col">Ganho</th></tr></thead><tbody id="itoResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="itoSum" class="big"></span><span id="itoSummary"></span></p>
+<p class="verdict" id="itoMore"></p></div>
+<p class="method">A soma dos quadrados das variações é Q = 4 × 0,5² = 1. Com o nível inicial zero, a soma pela esquerda é (nível final² − Q) / 2. A soma pelos extremos finais substitui a subtração por uma adição.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com duas subidas e duas descidas, porque é que a escolha do nível final em vez do inicial acrescenta uma unidade?</p>
+<details><summary>Conferir a resposta</summary><div>A posição do fim já inclui a variação que está a ser multiplicada. A diferença entre os ganhos das duas regras em cada passo é o <strong>quadrado da variação</strong>. Os quatro quadrados somam 1. O nível final só é conhecido depois de cada movimento.</div></details>
+</div></div></section><section id="precisao" aria-labelledby="precisaoTitle" hidden>
+<h1 id="precisaoTitle" tabindex="-1">Mais cenários ou mais observações?</h1>
+<p class="intro">O ativo começa a 100 € e o limite fica em 80 €. O movimento browniano geométrico tem deriva de 8% e volatilidade de 20% ao ano. Usa os resultados dos 50 000 percursos do manual para planear uma nova simulação.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Plano de simulação</h2><button class="reset" data-reset="precisao">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="obs">Controlos por ano</label><span class="value" id="obsOut"></span></div>
+<input type="range" id="obs" min="0" max="4" step="1" value="4"><div class="ends"><span>1</span><span>252</span></div></div><div class="inputs"><div class="label"><label for="paths">Trajetórias planeadas</label><span class="value" id="pathsOut"></span></div>
+<input type="range" id="paths" min="0" max="4" step="1" value="2"><div class="ends"><span>1 000</span><span>800 000</span></div></div></div>
+<div class="buttons"><button data-set="obs" data-n="0">Só no fim</button><button data-set="obs" data-n="4">Todos os fechos</button><button data-set="paths" data-n="3">200 000 percursos</button></div>
+<p class="quick"><span id="precisaoQuick"></span></p>
+<p class="hint">A frequência escolhe a estimativa de referência obtida no manual. O número de trajetórias altera a precisão planeada. O navegador não volta a simular a amostra.</p>
+</div>
+<div class="ledger"><h2>Resultados dos 50 000 percursos originais</h2>
+<table class="funds" aria-label="Resultados dos 50 000 percursos originais"><thead><tr><th scope="col">Controlos</th><th scope="col">Alertas</th><th scope="col">Frequência</th></tr></thead><tbody id="precisaoResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="precisaoSum" class="big"></span><span id="precisaoSummary"></span></p>
+<p class="verdict" id="precisaoMore"></p></div>
+<p class="method">A margem aproximada para 95% é 1,96 × √[p × (1 − p) / M], com p estimado na amostra original e M igual ao número planeado de trajetórias independentes. Mostram-se pontos percentuais, abreviados como p.p.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com 252 fechos, passar de 50 000 para 200 000 percursos resolve o problema dos toques entre fechos?</p>
+<details><summary>Conferir a resposta</summary><div>Quadruplicar M reduz a margem amostral para metade. A grelha ainda ignora os toques entre fechos. A frequência diária do manual é de <strong>17,356%</strong>. A fórmula de primeira passagem em tempo contínuo dá <strong>18,458%</strong>. Cada valor corresponde a uma regra de observação diferente.</div></details>
+</div></div></section><footer><span id="source"></span><a id="next" href="#ito">Continuar</a></footer></main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const fmt=(v,d=0)=>Math.abs(v).toFixed(d).replace(/^(\d+)(?=\.|$)/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")).replace(".",",");
+const signed=(v,d,show=false)=>(v<0?"−":show&&v>0?"+":"")+fmt(v,d);
+const eur=(v,d=0,show=false)=>signed(v,d,show)+"\u00a0€";
+const pct=(v,d=2,show=false)=>signed(v,d,show)+"%";
+const n=id=>Number(by(id).value);
+function control(id,label){put(id+"Out",label);by(id).setAttribute("aria-valuetext",label)}
+function result(id,v,label){by(id).className="big "+(v<0?"bad":v>0?"good":"");put(id,label)}
+
+function display(id,rows,big,tag,description,sign=1){
+ const table=by(id+'Result');
+ table.replaceChildren();
+ for(const row of rows){
+   const tr=document.createElement('tr');
+   row.forEach((v,j)=>{const cell=document.createElement(j?'td':'th');if(!j)cell.scope="row";cell.textContent=v;tr.appendChild(cell)});
+   table.appendChild(tr)
+ }
+ result(id+"Sum",sign,big);
+ put(id+'Summary',tag);
+ put(id+'More',description);
+ put(id+'Quick',big+" "+tag);
+}
+function runalerta(){
+const lim=n("lim"),grid=n("grid"),a=[95,78,94,105],b=[87,83,98,105];
+ const active=i=>grid===2||(grid===1&&i%2===1)||i===3;
+ const hit=v=>v.findIndex((p,i)=>active(i)&&p<=lim);
+ const ca=hit(a),cb=hit(b),count=(ca>=0)+(cb>=0);
+ const desc=i=>i<0?'sem alerta':'primeiro alerta no fecho '+(i+1);
+ control("lim",eur(lim));control("grid",["Só o último","Fechos 2 e 4","Todos"][grid]);
+ const missed=[a,b].filter(v=>hit(v)<0&&Math.min(...v)<=lim).length;
+ display("alerta",a.map((p,i)=>[i+1,eur(p),eur(b[i]),active(i)?"Sim":"Não"]),count+" de 2","clientes com alerta","Cliente A, "+desc(ca)+". Cliente B, "+desc(cb)+". "+(missed?(missed===1?"Um cliente ficou":"Dois clientes ficaram")+" sem alerta devido à frequência escolhida.":"Nenhum cliente que devia receber um alerta ficou sem ele."),missed?-1:1);
+}
+function runito(){
+const seq=n('seq'),moment=n('moment'),steps=[[1,1,-1,-1],[-1,-1,1,1],[1,-1,1,-1],[1,1,1,1]][seq];
+ control('seq',steps.map(x=>x===1?'↑':'↓').join(' '));by("seq").setAttribute("aria-valuetext",steps.map(x=>x===1?"sobe":"desce").join(', '));
+ control('moment',['Inicial','Médio','Final'][moment]);
+ let w=0,total=0;
+ const rows=steps.map((x,i)=>{const dx=x/2,h=w+moment*dx/2;w+=dx;total+=h*dx;return [i+1,signed(dx,2,true),signed(h,2),signed(h*dx,3,true)]});
+ display('ito',rows,signed(total,2,true),'de ganho acumulado','O nível final é '+signed(w,2)+'. Com posições definidas no início de cada passo, o ganho seria '+signed((w*w-1)/2,2,true)+'. '+(moment===0?'Esta regra usa apenas dados já observados.':'Esta posição depende de informação ainda indisponível no início do passo.'),total);
+}
+function runprecisao(){
+const o=n("obs"),controls=[1,4,12,84,252],counts=[3932,5503,6745,8223,8678],m=[1000,10000,50000,200000,800000][n("paths")],p=counts[o]/50000;
+ control("obs",String(controls[o]));control("paths",fmt(m));
+ const margin=196*Math.sqrt(p*(1-p)/m);
+ display("precisao",counts.map((c,i)=>[controls[i],fmt(c),pct(c/500,3)]),"±"+fmt(margin,3)+" p.p.","de margem planeada","Com "+controls[o]+(o?" controlos":" controlo")+", a frequência de referência é "+pct(100*p,3)+". Com "+fmt(m)+" trajetórias, a simulação exige "+fmt(m*controls[o])+" preços observados. O cálculo contínuo dá 18,458%.");
+ for(const cell of by("precisaoResult").rows[o].cells)cell.className="key";
+}
+const pages={alerta:[runalerta,"1, 16 e 22","Continuar · Alerta"],ito:[runito,"10 a 13","Continuar · Passos de Itô"],precisao:[runprecisao,"4, 15, 16 e 22","Continuar · Simulação"]};
+for(const [id,[update]] of Object.entries(pages)){
+ const section=by(id);
+ section.querySelectorAll("input").forEach(el=>el.addEventListener("input",update));
+ section.querySelector(".reset").addEventListener("click",()=>{
+ section.querySelectorAll("input").forEach(el=>el.value=el.defaultValue);section.querySelector("details").open=false;update();
+ });
+ section.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{by(b.dataset.set).value=b.dataset.n;update()}));
+ update();
+}
+function navigate(focus){
+ const hash=location.hash.slice(1),key=Object.hasOwn(pages,hash)?hash:"alerta";
+ const keys=Object.keys(pages),next=keys[(keys.indexOf(key)+1)%keys.length];
+ keys.forEach(id=>by(id).hidden=id!==key);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+key?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ put("source","Capítulo 5, pp. "+pages[key][1]+". Casos fictícios, sem impostos nem comissões.");
+ by("next").href="#"+next;put("next",pages[next][2]);
+ if(focus)by(key).querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+window.addEventListener("load",()=>navigate(false));
+navigate(false);
+</script>
+</body>
+</html>

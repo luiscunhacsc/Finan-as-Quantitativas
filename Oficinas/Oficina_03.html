@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-PT">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem manda no risco? · Oficina 03 · Finanças Quantitativas para Informáticos</title>
+<style>
+:root{color-scheme:light;--ink:#112f40;--paper:#fbf9f1;--sea:#006b64;--brick:#a5401e;--line:#c4cfc7;--faint:#e7f2eb;--secondary:#415963;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:17px;font-size:14px;font-weight:600}
+.strip span{white-space:nowrap;color:#a8e3d2;font-size:13px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;align-items:stretch;gap:clamp(14px,4.7vw,72px);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,42px)}
+nav a{display:flex;align-items:baseline;gap:10px;font-weight:650;font-size:17px;line-height:1.25;color:var(--secondary);text-decoration:none;padding:19px 0 15px;border-bottom:4px solid transparent}
+nav a span{font-size:13px;letter-spacing:.04em}
+nav a[aria-current]{color:var(--sea);border-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(38px,4.5vw,62px)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance;max-width:1000px}
+.intro{font-size:clamp(17px,1.58vw,20px);line-height:1.48;max-width:92ch;margin:15px 0 30px}
+.split{display:grid;grid-template-columns:37% 1fr;gap:clamp(28px,5vw,66px);align-items:start}
+h2{font-size:19px;font-weight:670;letter-spacing:-.02em}
+.controls,.ledger{border-top:2px solid var(--ink);padding-top:15px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inputs{margin-top:21px}
+.label{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:16px;font-weight:600}
+.value{color:var(--sea);font-weight:750;white-space:nowrap;font-size:19px}
+input[type=range]{display:block;cursor:pointer;width:100%;margin:1px 0;height:32px;accent-color:var(--sea)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--secondary)}
+.buttons{margin:19px 0 0;display:flex;flex-wrap:wrap;gap:9px}
+button{color:var(--sea);font:650 15px/1.25 system-ui,sans-serif;cursor:pointer;background:transparent;border:1px solid var(--sea);border-radius:3px;padding:10px 12px}
+button:hover{background:var(--faint)}.reset{border:none;text-decoration:underline;padding:4px 0;font-size:14px;text-underline-offset:4px}
+.quick{display:none}.hint,.method{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:right;vertical-align:baseline;padding:10px 4px 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;font-size:14px;color:var(--secondary)}
+tbody th{font-weight:500}td{white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;margin:17px 0 0;font-weight:650}
+.big{font:500 clamp(33px,3.8vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.good{color:var(--sea)}.bad{color:var(--brick)}
+.verdict{margin-top:9px}
+.question{margin-top:32px;padding:21px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:baseline}
+.question h2{color:var(--brick);font-size:16px}
+.question p{font:500 clamp(22px,2.1vw,28px)/1.25 var(--serif);letter-spacing:-.014em}
+details{margin-top:11px;font-size:16px}
+summary{cursor:pointer;color:var(--sea);font-weight:650;width:fit-content}
+details div{margin-top:8px;max-width:83ch}
+footer{padding:18px 0 30px;margin-top:7px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px;color:var(--secondary)}
+footer a{color:var(--sea);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.split{grid-template-columns:1fr;gap:27px}.quick{display:block;color:var(--ink);font-weight:650;margin-top:12px;line-height:1.55}.quick span{color:var(--sea);white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.question{grid-template-columns:1fr;row-gap:6px}
+}
+@media(max-width:585px){
+body{font-size:16px}.strip{font-size:12px;line-height:1.25}.strip span{font-size:11px}
+nav{justify-content:space-between;gap:12px}nav a{display:block;font-size:15px;padding:12px 0 10px}nav a span{display:block;font-size:12px;margin-bottom:4px}
+.intro{margin:13px 0 24px}.fields{display:block}.inputs{margin-top:15px}.label{font-size:15px}.value{font-size:17px}
+table{font-size:14px}thead th{font-size:12px}td,th{padding:9px 3px}.summary{display:block}.big{display:block;margin-bottom:4px}
+.buttons{margin-top:15px}button{font-size:14px}.question{margin-top:22px}
+}
+@media(max-width:375px){
+.wrap{padding-inline:13px}nav a{font-size:14px}.funds{font-size:12px}.funds thead th{font-size:11px}.funds td,.funds th{padding-inline:1px}h2{font-size:17px}
+}
+@media print{
+header{background:none;color:var(--ink)}.strip span{color:var(--ink)}
+nav,.buttons,button,input,.ends,summary,footer a{display:none!important}
+section[hidden],details:not([open])>div{display:block!important}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-size:29pt}.intro{font-size:13pt}.split{grid-template-columns:1fr;gap:18px}.fields{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inputs{margin-top:5px}.question{display:block;margin-top:15px;padding:7px 0}.question p{font-size:16pt}.big{font-size:23pt}body,table,details,.method,.hint{font-size:11pt}th,td{padding:5px}.summary{margin-top:10px}
+}
+
+td{overflow-wrap:anywhere}table{table-layout:auto}.value{flex-shrink:0}.label label,nav a{min-width:0;overflow-wrap:anywhere}nav a{flex:1}
+@media(max-width:585px){nav{gap:9px}nav a{font-size:14px}td{white-space:normal}table{font-size:14.5px}.summary .big{font-size:35px}}
+@media(max-width:375px){nav a{font-size:13px}.label{flex-wrap:wrap;gap:4px}th,td{font-size:13px}thead th{font-size:12px}.summary .big{font-size:31px}}
+@media print{details::details-content{content-visibility:visible}}
+</style></head>
+<body><header><div class="wrap strip"><b>Finanças Quantitativas para Informáticos</b><span>OFICINA 03</span></div></header>
+<main class="wrap"><nav aria-label="Experiências"><a href="#pesos"><span>01</span>Reequilibrar</a><a href="#ouro"><span>02</span>O peso do ouro</a><a href="#revisao"><span>03</span>A ordem</a></nav>
+<noscript>Para experimentar os três cenários, abre o ficheiro num navegador com JavaScript ativo.</noscript>
+<section id="pesos" aria-labelledby="tit1" >
+<h1 id="tit1" tabindex="-1">Venderias parte do ativo que mais ganhou?</h1>
+<p class="intro">A equipa reparte 100 000 € por X e Y. No primeiro ano, X ganha 30% e Y perde 10%. Podes repor os pesos iniciais ou manter as unidades. Escolhe o vencedor do segundo ano e vê qual das duas políticas prevalece.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Duas decisões</h2><button class="reset">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="wx">Peso inicial de X</label><span class="value" id="wxOut"></span></div>
+<input type="range" id="wx" min="0" max="100" step="1" value="50"><div class="ends"><span>0%</span><span>100%</span></div></div><div class="inputs"><div class="label"><label for="rx">Taxa de X no ano 2</label><span class="value" id="rxOut"></span></div>
+<input type="range" id="rx" min="-10" max="30" step="1" value="-10"><div class="ends"><span>−10%</span><span>+30%</span></div></div></div>
+<div class="buttons"><button data-set="rx" data-n="-10">X perde 10%</button><button data-set="rx" data-n="10">Empate</button><button data-set="rx" data-n="30">X ganha 30%</button></div>
+<p class="quick" id="quick1"></p><p class="hint">O peso de Y é o que faltar para 100%. No segundo ano, a taxa de Y é 20% menos a taxa de X. Em todas as experiências assumimos ordens fracionadas sem custos de negociação, salvo os custos indicados no último ensaio.</p>
+</div>
+<div class="ledger"><h2>Valor da carteira em cada momento</h2>
+<table aria-label="Valor da carteira em cada momento"><thead><tr><th scope="col">Momento</th><th scope="col">Repor os pesos</th><th scope="col">Manter unidades</th></tr></thead><tbody id="lines1"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big1"></span><span id="label1"></span></p>
+<p class="verdict" id="desc1"></p></div><p class="method">Reequilibrar significa transacionar unidades para repor as proporções iniciais. Vender o ativo que subiu mais ajuda quando a tendência se inverte e prejudica quando a tendência persiste.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Partindo de pesos iguais, por que é que repor os pesos ganha 4 000 € num cenário e perde 4 000 € no outro?</p>
+<details><summary>Conferir a resposta</summary><div>No fim do ano 1, manter a carteira deixa 65 000 € em X e 45 000 € em Y. Para repor os pesos iguais precisas de <b>vender 10 000 € de X e comprar 10 000 € de Y</b>. Uma diferença de 40 pontos percentuais nas taxas do segundo ano transforma os 10 000 € transferidos em 4 000 € de vantagem ou desvantagem.</div></details>
+</div></div></section><section id="ouro" aria-labelledby="tit2" hidden>
+<h1 id="tit2" tabindex="-1">Quanta volatilidade consegues eliminar?</h1>
+<p class="intro">A carteira tem 60 000 € em ações, 30 000 € em obrigações e 10 000 € num depósito. A equipa quer manter em 6 200 € o ganho anual esperado antes de custos. Que peso terá o ouro no ponto de menor variância?</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Orçamento de 100 000 €</h2><button class="reset">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="g">Peso do ouro</label><span class="value" id="gOut"></span></div>
+<input type="range" id="g" min="0" max="4000000" step="1" value="0"><div class="ends"><span>0%</span><span>40%</span></div></div></div>
+<div class="buttons"><button data-set="g" data-n="0">Sem ouro</button><button data-set="g" data-n="2500000">25%</button><button data-set="g" data-n="2551495">Mínimo de variância</button><button data-set="g" data-n="4000000">40%</button></div>
+<p class="quick" id="quick2"></p><p class="hint">Por cada euro em ouro vendes 0,25 € de ações e 0,75 € de obrigações. As rendibilidades esperadas são, por ordem, 8% nas ações, 4% nas obrigações, 5% no ouro e 2% no depósito.</p>
+</div>
+<div class="ledger"><h2>Capital e contributos para a volatilidade</h2>
+<table aria-label="Capital e contributos para a volatilidade"><thead><tr><th scope="col">Ativo</th><th scope="col">Capital</th><th scope="col">Média em euros</th><th scope="col">Risco relativo</th></tr></thead><tbody id="lines2"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big2"></span><span id="label2"></span></p>
+<p class="verdict" id="desc2"></p></div><p class="method">A volatilidade prevista resulta da raiz de wᵀΣw. As volatilidades de ações, obrigações e ouro são 20%, 8% e 15%. As correlações entre ações e obrigações, ações e ouro, e obrigações e ouro são 0,20, 0,10 e −0,10. O depósito é certo neste modelo. As parcelas da tabela são arredondadas separadamente.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Que peso iguala a zero a derivada da variância e quanto muda o ganho esperado?</p>
+<details><summary>Conferir a resposta</summary><div>A variância é 0,016128 − 0,01536g + 0,0301g², com g expresso como fração. A derivada é zero em g = 0,01536 ÷ 0,0602, ou <b>25,51495%</b> do capital. O ganho médio fica em 6 200 €. Os 796,48 € de redução do desvio-padrão não são receita.</div></details>
+</div></div></section><section id="revisao" aria-labelledby="tit3" hidden>
+<h1 id="tit3" tabindex="-1">Ainda autorizas a ordem de compra?</h1>
+<p class="intro">A compra original de 25 514,95 € em ouro foi calculada com uma correlação de 0,10 entre ações e ouro. A estimativa mudou. Compara os pesos já escolhidos com o que farias se pudesses rever a ordem respeitando um limite de custos.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Antes da execução</h2><button class="reset">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="rho">Correlação ações e ouro</label><span class="value" id="rhoOut"></span></div>
+<input type="range" id="rho" min="0" max="700" step="1" value="100"><div class="ends"><span>0,000</span><span>0,700</span></div></div><div class="inputs"><div class="label"><label for="budget">Orçamento de custos</label><span class="value" id="budgetOut"></span></div>
+<input type="range" id="budget" min="0" max="80" step="1" value="80"><div class="ends"><span>0 €</span><span>80 €</span></div></div></div>
+<div class="buttons"><button data-set="rho" data-n="339">Correlação 0,339</button><button data-set="rho" data-n="400">0,40</button><button data-set="rho" data-n="600">0,60</button><button data-set="budget" data-n="50">Limite de 50 €</button></div>
+<p class="quick" id="quick3"></p><p class="hint">Mantêm-se as restantes condições da experiência anterior. Pagas 0,10% sobre compras e vendas numa conta separada. Cada euro comprado obriga a vender outro. Assim, um euro disponível para custos permite comprar até 500 € de ouro.</p>
+</div>
+<div class="ledger"><h2>Volatilidade após a revisão das hipóteses</h2>
+<table aria-label="Volatilidade após a revisão das hipóteses"><thead><tr><th scope="col">Alternativa</th><th scope="col">Ouro</th><th scope="col">Volatilidade</th><th scope="col">Custos</th></tr></thead><tbody id="lines3"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big3"></span><span id="label3"></span></p>
+<p class="verdict" id="desc3"></p></div><p class="method">A linha «Ordem inicial» simula a execução integral, mesmo se exceder o orçamento. «Ótimo livre» minimiza a variância com a nova correlação antes de impor o limite de custos. A última linha introduz esse limite. Os custos são comparados antes do arredondamento.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com a correlação de 0,10 e um orçamento de 50 €, qual a melhor ordem admissível?</p>
+<details><summary>Conferir a resposta</summary><div>O limite permite <b>25 000 €</b> em ouro. A compra original custaria 51,03 €. A volatilidade da solução admissível fica muito próxima do mínimo. Se exigires uma decisão que minimize o pior risco para qualquer correlação entre 0,10 e 0,60, a solução do exemplo é manter a carteira sem ouro.</div></details>
+</div></div></section>
+<footer><span id="source"></span><a id="next" href="#ouro">Seguinte</a></footer>
+</main><script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const fmt=(v,d=0)=>Math.abs(v).toFixed(d).replace(/^(\d+)(?=\.|$)/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")).replace(".",",");
+const signed=(v,d,show=false)=>(v<0?"−":show&&v>0?"+":"")+fmt(v,d);
+const eur=(v,d=0,show=false)=>signed(v,d,show)+"\u00a0€";
+const pct=(v,d=2,show=false)=>signed(v,d,show)+"%";
+const n=id=>Number(by(id).value);
+function control(id,label){put(id+"Out",label);by(id).setAttribute("aria-valuetext",label)}
+function result(id,v,label){by(id).className="big "+(v<0?"bad":v>0?"good":"");put(id,label)}
+
+function display(id,lines,amount,label,desc,dir=0){
+  const grid=by("lines"+id)
+  grid.replaceChildren()
+  lines.forEach(row=>{let tr=grid.insertRow();row.forEach((v,i)=>{const cell=document.createElement(i===0?"th":"td");cell.textContent=v;if(i===0)cell.scope="row";tr.append(cell)})})
+  put("quick"+id,amount+" "+label)
+  result("big"+id,dir,amount)
+  put("label"+id,label)
+  put("desc"+id,desc)
+}
+
+function upd1(){
+ const w=n("wx")/100,rx=n("rx")/100,ry=.20-rx,x=130000*w,y=90000*(1-w),sum=x+y,sell=x-sum*w,adjust=sum*(1+w*rx+(1-w)*ry),keep=x*(1+rx)+y*(1+ry),dif=Math.abs(adjust-keep)<1e-6?0:adjust-keep;
+ control("wx",pct(w*100,0));control("rx",pct(rx*100,0,true));
+ display(1,[["Fim do ano 1",eur(sum),eur(sum)],["X no início do ano 2",eur(sum*w,2),eur(x,2)],["Y no início do ano 2",eur(sum*(1-w),2),eur(y,2)],["Fim do ano 2",eur(adjust,2),eur(keep,2)]],
+ eur(Math.abs(dif),2),dif>0?"a favor do reequilíbrio":dif<0?"a favor de manter as unidades":"de diferença",
+ "Para repor os pesos, transferes "+eur(sell,2)+" de X para Y. No ano 2, X rende "+pct(100*rx,0,true)+" e Y rende "+pct(100*ry,0,true)+".",dif);
+}
+function risk(g,r=.1){
+ const a=.60-.25*g,o=.30-.75*g;
+ const contributions=[a*(.04*a+.0032*o+.03*r*g),o*(.0032*a+.0064*o-.0012*g),g*(.03*r*a-.0012*o+.0225*g)];
+ const variance=contributions.reduce((a,b)=>a+b,0);
+ return {w:[a,o,g,.10],relative:[...contributions.map(v=>v/variance),0],vol:Math.sqrt(variance)};
+}
+const optimum=r=>Math.min(.4,Math.max(0,(.01536-.036*(r-.1))/(.0602-.03*(r-.1))));
+function upd2(){
+ const g=n("g")/1e7,case1=risk(g),change=100000*(risk(0).vol-case1.vol),names=['Ações','Obrigações','Ouro','Depósito'],mu=[.08,.04,.05,.02];
+ control("g",pct(g*100,5));
+ const rows=names.map((name,i)=>[name,eur(case1.w[i]*100000,2),eur(case1.w[i]*mu[i]*100000,2),pct(case1.relative[i]*100)]);
+ rows.push(["Total",eur(100000),eur(6200),"100%"]);
+ display(2,rows,pct(100*case1.vol,4),"de volatilidade anual","O desvio-padrão anual do património é de "+eur(100000*case1.vol,2)+". "+(change>.005?"A redução face à carteira sem ouro é de "+eur(change,2)+".":"Esta é a carteira inicial."),change);
+}
+function upd3(){
+ const r=n("rho")/1000,b=n("budget"),orig=optimum(.1),un=optimum(r),allowed=Math.min(un,b/200),old=risk(orig,r),start=risk(0),saved=100000*(start.vol-risk(allowed,r).vol);
+ control("rho",fmt(r,3));control("budget",eur(b));
+ const row=(name,g)=>[name,eur(g*100000,2),pct(100*risk(g,r).vol,4),eur(200*g,2)];
+ display(3,[row("Sem ouro",0),row("Ordem inicial",orig),row("Ótimo livre",un),row("Com limite",allowed)],eur(allowed*100000,2),"de ouro na solução com limite",
+ (old.vol>start.vol?"A ordem inicial aumentaria o risco. ":"A ordem inicial reduziria o risco. ")+(orig*200>b?"O seu custo excederia o orçamento. ":"O seu custo cabe no orçamento. ")+(allowed>0?"Com o limite, o desvio-padrão diminui "+eur(saved,2)+" face à carteira sem ouro.":"A melhor opção admissível mantém os pesos iniciais."),saved);
+}
+
+const pages={pesos:[upd1,"2 e 3","Explorar reequilibrar"],ouro:[upd2,"4, 5 e 16","Explorar o peso do ouro"],revisao:[upd3,"14, 17 e 18","Explorar a ordem"]};
+for(const [id,[update]] of Object.entries(pages)){
+ const section=by(id);
+ section.querySelectorAll("input").forEach(el=>el.addEventListener("input",update));
+ section.querySelector(".reset").addEventListener("click",()=>{
+ section.querySelectorAll("input").forEach(el=>el.value=el.defaultValue);section.querySelector("details").open=false;update();
+ });
+ section.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{by(b.dataset.set).value=b.dataset.n;update()}));
+ update();
+}
+function navigate(focus){
+ const hash=location.hash.slice(1),key=Object.hasOwn(pages,hash)?hash:"pesos";
+ const keys=Object.keys(pages),next=keys[(keys.indexOf(key)+1)%keys.length];
+ keys.forEach(id=>by(id).hidden=id!==key);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+key?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ put("source","Capítulo 3, pp. "+pages[key][1]+". Hipóteses anuais fictícias. Valores apresentados com arredondamento.");
+ by("next").href="#"+next;put("next",pages[next][2]);
+ if(focus)by(key).querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+window.addEventListener("load",()=>navigate(false));
+navigate(false);
+</script></body></html>

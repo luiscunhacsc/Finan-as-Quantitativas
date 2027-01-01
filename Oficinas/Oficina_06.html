@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A promessa dos 80 000 € · Oficina 06 · Finanças Quantitativas para Informáticos</title>
+<style>
+:root{color-scheme:light;--ink:#112f40;--paper:#fbf9f1;--sea:#006b64;--brick:#a5401e;--line:#c4cfc7;--faint:#e7f2eb;--secondary:#415963;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:17px;font-size:14px;font-weight:600}
+.strip span{white-space:nowrap;color:#a8e3d2;font-size:13px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;align-items:stretch;gap:clamp(14px,4.7vw,72px);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,42px)}
+nav a{display:flex;align-items:baseline;gap:10px;font-weight:650;font-size:17px;line-height:1.25;color:var(--secondary);text-decoration:none;padding:19px 0 15px;border-bottom:4px solid transparent}
+nav a span{font-size:13px;letter-spacing:.04em}
+nav a[aria-current]{color:var(--sea);border-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(38px,4.5vw,62px)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance;max-width:1000px}
+.intro{font-size:clamp(17px,1.58vw,20px);line-height:1.48;max-width:92ch;margin:15px 0 30px}
+.split{display:grid;grid-template-columns:37% 1fr;gap:clamp(28px,5vw,66px);align-items:start}
+h2{font-size:19px;font-weight:670;letter-spacing:-.02em}
+.controls,.ledger{border-top:2px solid var(--ink);padding-top:15px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inputs{margin-top:21px}
+.label{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:16px;font-weight:600}
+.value{color:var(--sea);font-weight:750;white-space:nowrap;font-size:19px}
+input[type=range]{display:block;cursor:pointer;width:100%;margin:1px 0;height:32px;accent-color:var(--sea)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--secondary)}
+.buttons{margin:19px 0 0;display:flex;flex-wrap:wrap;gap:9px}
+button{color:var(--sea);font:650 15px/1.25 system-ui,sans-serif;cursor:pointer;background:transparent;border:1px solid var(--sea);border-radius:3px;padding:10px 12px}
+button:hover{background:var(--faint)}.reset{border:none;text-decoration:underline;padding:4px 0;font-size:14px;text-underline-offset:4px}
+.quick{display:none}.hint,.method{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:right;vertical-align:baseline;padding:10px 4px 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;font-size:14px;color:var(--secondary)}
+tbody th{font-weight:500}td{white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;margin:17px 0 0;font-weight:650}
+.big{font:500 clamp(33px,3.8vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.good{color:var(--sea)}.bad{color:var(--brick)}
+.verdict{margin-top:9px}
+.question{margin-top:32px;padding:21px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:baseline}
+.question h2{color:var(--brick);font-size:16px}
+.question p{font:500 clamp(22px,2.1vw,28px)/1.25 var(--serif);letter-spacing:-.014em}
+details{margin-top:11px;font-size:16px}
+summary{cursor:pointer;color:var(--sea);font-weight:650;width:fit-content}
+details div{margin-top:8px;max-width:83ch}
+footer{padding:18px 0 30px;margin-top:7px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px;color:var(--secondary)}
+footer a{color:var(--sea);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.split{grid-template-columns:1fr;gap:27px}.quick{display:block;color:var(--ink);font-weight:650;margin-top:12px;line-height:1.55}.quick span{color:var(--sea)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.question{grid-template-columns:1fr;row-gap:6px}
+}
+@media(max-width:585px){
+body{font-size:16px}.strip{font-size:12px;line-height:1.25}.strip span{font-size:11px}
+nav{justify-content:space-between;gap:12px}nav a{display:block;font-size:15px;padding:12px 0 10px}nav a span{display:block;font-size:12px;margin-bottom:4px}
+.intro{margin:13px 0 24px}.fields{display:block}.inputs{margin-top:15px}.label{font-size:15px}.value{font-size:17px}
+table{font-size:14px}thead th{font-size:12px}td,th{padding:9px 3px}.summary{display:block}.big{display:block;margin-bottom:4px}
+.buttons{margin-top:15px}button{font-size:14px}.question{margin-top:22px}
+}
+@media(max-width:375px){
+.wrap{padding-inline:13px}nav a{font-size:14px}.funds{font-size:12px}.funds thead th{font-size:11px}.funds td,.funds th{padding-inline:1px}h2{font-size:17px}
+}
+@media print{
+header{background:none;color:var(--ink)}.strip span{color:var(--ink)}
+nav,.buttons,button,input,.ends,summary,footer a{display:none!important}
+section[hidden],details:not([open])>div{display:block!important}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-size:29pt}.intro{font-size:13pt}.split{grid-template-columns:1fr;gap:18px}.fields{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inputs{margin-top:5px}.question{display:block;margin-top:15px;padding:7px 0}.question p{font-size:16pt}.big{font-size:23pt}body,table,details,.method,.hint{font-size:11pt}th,td{padding:5px}.summary{margin-top:10px}
+}
+
+@media(max-width:500px){
+   .split{grid-template-columns:minmax(0,1fr)}
+   nav a{min-width:0;overflow-wrap:anywhere}
+   .funds{font-size:13px}.funds thead th{font-size:12px}
+   .intro,.method,.hint,.verdict,.summary,.question{overflow-wrap:anywhere}
+   .label{flex-wrap:wrap}
+}
+@media(max-width:375px){.funds{font-size:12px}.funds thead th{font-size:11px}}
+td.key,th.key{background:var(--faint);font-weight:700;color:var(--sea)}
+</style>
+</head>
+<body>
+<header><div class="wrap strip"><b>Finanças Quantitativas para Informáticos</b><span>OFICINA 06</span></div></header>
+<main class="wrap">
+<nav aria-label="Experiências"><a href="#opcoes"><span>01</span>Opções</a>
+<a href="#margem"><span>02</span>Margem</a>
+<a href="#protecao"><span>03</span>Carteira</a>
+</nav><noscript>Abre o ficheiro num navegador com JavaScript ativo para experimentares os três cenários.</noscript>
+<section id="opcoes" aria-labelledby="opcoesTitle" >
+<h1 id="opcoesTitle" tabindex="-1">Quanto custa limitar uma perda?</h1>
+<p class="intro">Compraste uma ação por 100 €. Compara manter só a ação, comprar também uma put europeia a 80 € ou combinar a ação com uma put a 90 € e uma call vendida a 110 €. Este último conjunto chama-se collar.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Condições no vencimento</h2><button class="reset" data-reset="opcoes">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="end">Preço final da ação</label><span class="value" id="endOut"></span></div>
+<input type="range" id="end" min="0" max="150" step="1" value="65"><div class="ends"><span>0 €</span><span>150 €</span></div></div><div class="inputs"><div class="label"><label for="premium">Prémio da put a 80 €</label><span class="value" id="premiumOut"></span></div>
+<input type="range" id="premium" min="0" max="8" step="0.5" value="2"><div class="ends"><span>0 €</span><span>8 €</span></div></div></div>
+<div class="buttons"><button data-set="end" data-n="0">Queda até zero</button><button data-set="end" data-n="65">Ação a 65 €</button><button data-set="end" data-n="130">Ação a 130 €</button></div>
+<p class="quick"><span id="opcoesQuick"></span></p>
+<p class="hint">A put dá ao comprador o direito de vender ao preço de exercício. A call que vendeste dá a outra pessoa o direito de comprar. No collar, a put custa 4 € e a call rende 4 €. A taxa é zero. Os prémios são hipóteses de cálculo.</p>
+</div>
+<div class="ledger"><h2>Valor de cada posição no vencimento</h2>
+<table class="funds" aria-label="Valor de cada posição no vencimento"><thead><tr><th scope="col">Posição</th><th scope="col">Custo</th><th scope="col">Valor final</th><th scope="col">Resultado</th></tr></thead><tbody id="opcoesResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="opcoesSum" class="big"></span><span id="opcoesSummary"></span></p>
+<p class="verdict" id="opcoesMore"></p></div>
+<p class="method">A put a 80 € paga a diferença positiva entre 80 € e o preço final. O collar limita o valor bruto entre 90 € e 110 €. A coluna de resultado subtrai o custo inicial, incluindo o prémio líquido.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com a ação a 130 €, o que cedeste para obter um collar sem pagar prémio líquido?</p>
+<details><summary>Conferir a resposta</summary><div>A ação sozinha ganha 30 €. O collar ganha apenas 10 € porque a call vendida retira os 20 € acima do limite. Em troca, o comprador segurou o valor final da posição em pelo menos <strong>90 €</strong>. Com o prémio original de 2 €, a ação com a put a 80 € ganha 28 € neste cenário.</div></details>
+</div></div></section><section id="margem" aria-labelledby="margemTitle" hidden>
+<h1 id="margemTitle" tabindex="-1">Um ganho final paga a chamada de margem?</h1>
+<p class="intro">Compras um futuro a 100 pontos. A cotação volta a 101 no último dia. Cada ponto vale 10 €. A margem inicial é 100 €. O saldo é atualizado diariamente. Abaixo de 60 €, a corretora exige um reforço até 100 €.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Primeiro movimento e reserva</h2><button class="reset" data-reset="margem">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="first">Cotação no dia 1</label><span class="value" id="firstOut"></span></div>
+<input type="range" id="first" min="90" max="105" step="1" value="96"><div class="ends"><span>90 pontos</span><span>105 pontos</span></div></div><div class="inputs"><div class="label"><label for="cash">Reserva adicional</label><span class="value" id="cashOut"></span></div>
+<input type="range" id="cash" min="0" max="150" step="5" value="60"><div class="ends"><span>0 €</span><span>150 €</span></div></div></div>
+<div class="buttons"><button data-set="first" data-n="95">Dia 1 a 95</button><button data-set="first" data-n="96">Dia 1 a 96</button><button data-set="cash" data-n="70">Reserva de 70 €</button></div>
+<p class="quick"><span id="margemQuick"></span></p>
+<p class="hint">No segundo dia a cotação é 93. A tabela calcula o que seria preciso para manter a posição até ao fim. Se a reserva for insuficiente, a trajetória posterior é hipotética. Não há retiradas intermédias.</p>
+</div>
+<div class="ledger"><h2>Garantia exigida para manter a posição</h2>
+<table class="funds" aria-label="Garantia exigida para manter a posição"><thead><tr><th scope="col">Dia</th><th scope="col">Pontos</th><th scope="col">Ajuste</th><th scope="col">Reforço</th><th scope="col">Saldo</th></tr></thead><tbody id="margemResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="margemSum" class="big"></span><span id="margemSummary"></span></p>
+<p class="verdict" id="margemMore"></p></div>
+<p class="method">Multiplica a variação diária por 10 € e adiciona o ajuste ao saldo anterior. A coluna de reforço inclui a margem inicial no dia zero. O saldo final já inclui eventuais reforços.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com uma reserva de 60 €, porque é que a descida a 95 pontos no primeiro dia é suportável, mas a descida a 96 pode levar ao encerramento?</p>
+<details><summary>Conferir a resposta</summary><div>Com 95 pontos tens uma chamada de 50 € logo no primeiro dia. No segundo dia, o saldo fica em 80 €. Com 96 pontos, o saldo fica exatamente em 60 € sem chamada. Depois, cai para 30 € e a reposição necessária é <strong>70 €</strong>. A regra de reforço altera a liquidez exigida.</div></details>
+</div></div></section><section id="protecao" aria-labelledby="protecaoTitle" hidden>
+<h1 id="protecaoTitle" tabindex="-1">Consegues garantir 80 000 €?</h1>
+<p class="intro">Partes de 600 ações a 100 €, obrigações no valor de 30 000 € e um depósito de 10 000 € a 2%. Cada put sobre uma ação, com exercício a 80 €, custa 2 € hoje. No collar de 90 € a 110 € os prémios anulam-se. O prazo é um ano.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Cenário de esforço</h2><button class="reset" data-reset="protecao">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="share">Preço final da ação</label><span class="value" id="shareOut"></span></div>
+<input type="range" id="share" min="0" max="150" step="1" value="65"><div class="ends"><span>0 €</span><span>150 €</span></div></div><div class="inputs"><div class="label"><label for="bond">Rendibilidade das obrigações</label><span class="value" id="bondOut"></span></div>
+<input type="range" id="bond" min="-60" max="15" step="1" value="-25"><div class="ends"><span>−60%</span><span>+15%</span></div></div></div>
+<div class="buttons"><button data-set="bond" data-n="-10">Obrigações −10%</button><button data-set="bond" data-n="-25">−25%</button><button data-set="bond" data-n="-50">−50%</button><button data-set="share" data-n="130">Ação a 130 €</button></div>
+<p class="quick"><span id="protecaoQuick"></span></p>
+<p class="hint">O prémio das 600 puts é pago com o depósito. Nessa estratégia, sobram 8 800 € iniciais, que passam a 8 976 €. Nas restantes, o depósito termina em 10 200 €. Aqui o preço dos contratos é fixo e independente da primeira experiência.</p>
+</div>
+<div class="ledger"><h2>Resultado face à meta de 80 000 €</h2>
+<table class="funds" aria-label="Resultado face à meta de 80 000 €"><thead><tr><th scope="col">Estratégia</th><th scope="col">Valor final</th><th scope="col">Excesso ou défice</th></tr></thead><tbody id="protecaoResult"></tbody></table>
+<div aria-live="polite" aria-atomic="true">
+<p class="summary"><span id="protecaoSum" class="big"></span><span id="protecaoSummary"></span></p>
+<p class="verdict" id="protecaoMore"></p></div>
+<p class="method">A garantia das puts incide apenas sobre as ações. A sua parcela vale pelo menos 48 000 €. O valor das obrigações teria de atingir 23 024 € para garantir a meta em todos os preços finais das ações. Para o collar bastariam 15 800 € em obrigações.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com ações a 65 €, uma perda de 25% nas obrigações deixa um défice de 524 € com as puts. E se as obrigações perderem 50%?</p>
+<details><summary>Conferir a resposta</summary><div>As obrigações passam a 15 000 €. Com as puts, a carteira fica em 71 976 €. Até o collar deixa um défice de <strong>800 €</strong>. O valor final com o collar é 54 000 € em ações protegidas, 15 000 € em obrigações e 10 200 € no depósito. Um único cenário possível é suficiente para refutar uma garantia incondicional.</div></details>
+</div></div></section><footer><span id="source"></span><a id="next" href="#margem">Continuar</a></footer></main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const fmt=(v,d=0)=>Math.abs(v).toFixed(d).replace(/^(\d+)(?=\.|$)/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")).replace(".",",");
+const signed=(v,d,show=false)=>(v<0?"−":show&&v>0?"+":"")+fmt(v,d);
+const eur=(v,d=0,show=false)=>signed(v,d,show)+"\u00a0€";
+const pct=(v,d=2,show=false)=>signed(v,d,show)+"%";
+const n=id=>Number(by(id).value);
+function control(id,label){put(id+"Out",label);by(id).setAttribute("aria-valuetext",label)}
+function result(id,v,label){by(id).className="big "+(v<0?"bad":v>0?"good":"");put(id,label)}
+
+function display(id,rows,big,tag,description,sign=1){
+ const table=by(id+'Result');
+ table.replaceChildren();
+ for(const row of rows){
+   const tr=document.createElement('tr');
+   row.forEach((v,j)=>{const cell=document.createElement(j?'td':'th');if(!j)cell.scope="row";cell.textContent=v;tr.appendChild(cell)});
+   table.appendChild(tr)
+ }
+ result(id+"Sum",sign,big);
+ put(id+'Summary',tag);
+ put(id+'More',description);
+ put(id+'Quick',big+" "+tag);
+}
+function runopcoes(){
+const s=n('end'),p=n('premium'),gross=Math.max(80,s),cost=100+p,collar=Math.max(90,Math.min(110,s)),delta=gross-s-p;
+ control('end',eur(s));control('premium',eur(p,2));
+ const rows=[['Ação',100,s],['Ação e put',cost,gross],['Collar',100,collar]].map(([t,c,v])=>[t,eur(c,2),eur(v),eur(v-c,2,true)]);
+ display('opcoes',rows,eur(delta,2,true),'de diferença entre ação com put e ação isolada','A put a 80 € paga '+eur(gross-s,2)+'. A perda máxima da ação com esta put é '+eur(cost-80,2)+'. O collar limita tanto a perda como o ganho a 10 €.',delta);
+}
+function runmargem(){
+const first=n('first'),cash=n('cash'),levels=[100,first,93,101];
+ control('first',first+' pontos');control('cash',eur(cash));
+ let balance=100,need=0,when=null;
+ let rows=[[0,100,eur(0),eur(100),eur(100)]];
+ for(let i=1;i<4;i++){const adj=(levels[i]-levels[i-1])*10;balance+=adj;const more=balance<60?100-balance:0;need+=more; balance+=more;if(need>cash&&when===null)when=i;rows.push([i,levels[i],eur(adj,0,true),eur(more),eur(balance)])}
+ display('margem',rows,eur(need),'de reforços além dos 100 € iniciais',(when===null?'A reserva é suficiente. Sobram '+eur(cash-need)+'.':'No dia '+when+' já faltam '+eur(need-cash)+' para manter a posição.')+' Se cumprires todas as chamadas, recuperas '+eur(balance)+' depois de entregar '+eur(100+need)+'. O ganho é de 10 €.',cash-need);
+}
+function runprotecao(){
+const s=n('share'),r=n('bond'),B=30000+300*r;
+ control('share',eur(s));control('bond',pct(r,0,true));
+ const strategies=[['Sem proteção',600*s+B+10200],['Com put',600*Math.max(80,s)+B+8976],['Com collar',600*Math.min(110,Math.max(90,s))+B+10200]];
+ const rows=strategies.map(([label,amount])=>[label,eur(amount),eur(amount-80000,0,true)]);
+ const gap=strategies[1][1]-80000;
+ display('protecao',rows,eur(Math.abs(gap)),gap<0?'em falta com as puts':gap>0?'acima da meta com as puts':'de diferença para a meta com as puts','As obrigações valem '+eur(B)+'. A cobertura com puts acrescenta '+eur(600*Math.max(0,80-s))+' em pagamentos, mas o depósito rende menos 24 € e parte com menos 1 200 €.',gap);
+}
+const pages={opcoes:[runopcoes,"8 e 12 a 14","Continuar · Opções"],margem:[runmargem,"6 e 7","Continuar · Margem"],protecao:[runprotecao,"19 a 22","Continuar · Carteira"]};
+for(const [id,[update]] of Object.entries(pages)){
+ const section=by(id);
+ section.querySelectorAll("input").forEach(el=>el.addEventListener("input",update));
+ section.querySelector(".reset").addEventListener("click",()=>{
+ section.querySelectorAll("input").forEach(el=>el.value=el.defaultValue);section.querySelector("details").open=false;update();
+ });
+ section.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{by(b.dataset.set).value=b.dataset.n;update()}));
+ update();
+}
+function navigate(focus){
+ const hash=location.hash.slice(1),key=Object.hasOwn(pages,hash)?hash:"opcoes";
+ const keys=Object.keys(pages),next=keys[(keys.indexOf(key)+1)%keys.length];
+ keys.forEach(id=>by(id).hidden=id!==key);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+key?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ put("source","Capítulo 6, pp. "+pages[key][1]+". Casos fictícios, sem impostos nem comissões.");
+ by("next").href="#"+next;put("next",pages[next][2]);
+ if(focus)by(key).querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+window.addEventListener("load",()=>navigate(false));
+navigate(false);
+</script>
+</body>
+</html>

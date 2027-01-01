@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-PT">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O dinheiro chega a tempo? · Oficina 02 · Finanças Quantitativas para Informáticos</title>
+<style>
+:root{color-scheme:light;--ink:#112f40;--paper:#fbf9f1;--sea:#006b64;--brick:#a5401e;--line:#c4cfc7;--faint:#e7f2eb;--secondary:#415963;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:17px;font-size:14px;font-weight:600}
+.strip span{white-space:nowrap;color:#a8e3d2;font-size:13px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;align-items:stretch;gap:clamp(14px,4.7vw,72px);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,42px)}
+nav a{display:flex;align-items:baseline;gap:10px;font-weight:650;font-size:17px;line-height:1.25;color:var(--secondary);text-decoration:none;padding:19px 0 15px;border-bottom:4px solid transparent}
+nav a span{font-size:13px;letter-spacing:.04em}
+nav a[aria-current]{color:var(--sea);border-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(38px,4.5vw,62px)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance;max-width:1000px}
+.intro{font-size:clamp(17px,1.58vw,20px);line-height:1.48;max-width:92ch;margin:15px 0 30px}
+.split{display:grid;grid-template-columns:37% 1fr;gap:clamp(28px,5vw,66px);align-items:start}
+h2{font-size:19px;font-weight:670;letter-spacing:-.02em}
+.controls,.ledger{border-top:2px solid var(--ink);padding-top:15px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inputs{margin-top:21px}
+.label{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:16px;font-weight:600}
+.value{color:var(--sea);font-weight:750;white-space:nowrap;font-size:19px}
+input[type=range]{display:block;cursor:pointer;width:100%;margin:1px 0;height:32px;accent-color:var(--sea)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--secondary)}
+.buttons{margin:19px 0 0;display:flex;flex-wrap:wrap;gap:9px}
+button{color:var(--sea);font:650 15px/1.25 system-ui,sans-serif;cursor:pointer;background:transparent;border:1px solid var(--sea);border-radius:3px;padding:10px 12px}
+button:hover{background:var(--faint)}.reset{border:none;text-decoration:underline;padding:4px 0;font-size:14px;text-underline-offset:4px}
+.quick{display:none}.hint,.method{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:right;vertical-align:baseline;padding:10px 4px 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;font-size:14px;color:var(--secondary)}
+tbody th{font-weight:500}td{white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;margin:17px 0 0;font-weight:650}
+.big{font:500 clamp(33px,3.8vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.good{color:var(--sea)}.bad{color:var(--brick)}
+.verdict{margin-top:9px}
+.question{margin-top:32px;padding:21px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:baseline}
+.question h2{color:var(--brick);font-size:16px}
+.question p{font:500 clamp(22px,2.1vw,28px)/1.25 var(--serif);letter-spacing:-.014em}
+details{margin-top:11px;font-size:16px}
+summary{cursor:pointer;color:var(--sea);font-weight:650;width:fit-content}
+details div{margin-top:8px;max-width:83ch}
+footer{padding:18px 0 30px;margin-top:7px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px;color:var(--secondary)}
+footer a{color:var(--sea);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.split{grid-template-columns:1fr;gap:27px}.quick{display:block;color:var(--ink);font-weight:650;margin-top:12px;line-height:1.55}.quick span{color:var(--sea);white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.question{grid-template-columns:1fr;row-gap:6px}
+}
+@media(max-width:585px){
+body{font-size:16px}.strip{font-size:12px;line-height:1.25}.strip span{font-size:11px}
+nav{justify-content:space-between;gap:12px}nav a{display:block;font-size:15px;padding:12px 0 10px}nav a span{display:block;font-size:12px;margin-bottom:4px}
+.intro{margin:13px 0 24px}.fields{display:block}.inputs{margin-top:15px}.label{font-size:15px}.value{font-size:17px}
+table{font-size:14px}thead th{font-size:12px}td,th{padding:9px 3px}.summary{display:block}.big{display:block;margin-bottom:4px}
+.buttons{margin-top:15px}button{font-size:14px}.question{margin-top:22px}
+}
+@media(max-width:375px){
+.wrap{padding-inline:13px}nav a{font-size:14px}.funds{font-size:12px}.funds thead th{font-size:11px}.funds td,.funds th{padding-inline:1px}h2{font-size:17px}
+}
+@media print{
+header{background:none;color:var(--ink)}.strip span{color:var(--ink)}
+nav,.buttons,button,input,.ends,summary,footer a{display:none!important}
+section[hidden],details:not([open])>div{display:block!important}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-size:29pt}.intro{font-size:13pt}.split{grid-template-columns:1fr;gap:18px}.fields{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inputs{margin-top:5px}.question{display:block;margin-top:15px;padding:7px 0}.question p{font-size:16pt}.big{font-size:23pt}body,table,details,.method,.hint{font-size:11pt}th,td{padding:5px}.summary{margin-top:10px}
+}
+
+td{overflow-wrap:anywhere}table{table-layout:auto}.value{flex-shrink:0}.label label,nav a{min-width:0;overflow-wrap:anywhere}nav a{flex:1}
+@media(max-width:585px){nav{gap:9px}nav a{font-size:14px}td{white-space:normal}table{font-size:14.5px}.summary .big{font-size:35px}}
+@media(max-width:375px){nav a{font-size:13px}.label{flex-wrap:wrap;gap:4px}th,td{font-size:13px}thead th{font-size:12px}.summary .big{font-size:31px}}
+@media print{details::details-content{content-visibility:visible}}
+</style></head>
+<body><header><div class="wrap strip"><b>Finanças Quantitativas para Informáticos</b><span>OFICINA 02</span></div></header>
+<main class="wrap"><nav aria-label="Experiências"><a href="#prazo"><span>01</span>A fatura</a><a href="#ordem"><span>02</span>Os 30 anos</a><a href="#caudas"><span>03</span>O risco de falhar</a></nav>
+<noscript>Para experimentar os três cenários, abre o ficheiro num navegador com JavaScript ativo.</noscript>
+<section id="prazo" aria-labelledby="tit1" >
+<h1 id="tit1" tabindex="-1">A carteira consegue pagar a fatura?</h1>
+<p class="intro">A Mondego Digital precisa de equipamento de 80 000 €. O fornecedor permite adiar o pagamento de junho para agosto ou setembro, mas pode cobrar um suplemento. Em que condições há dinheiro suficiente?</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Condições do contrato</h2><button class="reset">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="m">Mês do pagamento</label><span class="value" id="mOut"></span></div>
+<input type="range" id="m" min="6" max="9" step="1" value="6"><div class="ends"><span>Junho</span><span>Setembro</span></div></div><div class="inputs"><div class="label"><label for="extra">Suplemento após junho</label><span class="value" id="extraOut"></span></div>
+<input type="range" id="extra" min="0" max="10" step="0.5" value="2"><div class="ends"><span>0%</span><span>10%</span></div></div></div>
+<div class="buttons"><button data-set="m" data-n="8">Adiar para agosto</button><button data-set="m" data-n="9">Adiar para setembro</button><button data-set="extra" data-n="0">Sem suplemento</button></div>
+<p class="quick" id="quick1"></p><p class="hint">O suplemento incide uma só vez e apenas se adiares. A e B começam com 100 000 € e terminam o ano com 104 700 € se não houver levantamentos. Os saldos apresentados são anteriores ao pagamento.</p>
+</div>
+<div class="ledger"><h2>Duas trajetórias possíveis</h2>
+<table aria-label="Duas trajetórias possíveis"><thead><tr><th scope="col">Carteira</th><th scope="col">Saldo</th><th scope="col">Fatura</th><th scope="col">Sobra ou falta</th></tr></thead><tbody id="lines1"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big1"></span><span id="label1"></span></p>
+<p class="verdict" id="desc1"></p></div><p class="method">O saldo de A aumenta 4 700 € em doze prestações iguais de valorização. Em B, os saldos de junho a setembro são 65 000 €, 72 000 €, 80 000 € e 88 000 €. O exercício usa os saldos passados e não garante o seu valor futuro.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Com o suplemento de 2%, qual é o primeiro mês em que ambas poderiam pagar?</p>
+<details><summary>Conferir a resposta</summary><div>Em <b>setembro</b>. Com o adiamento, a fatura passa a 81 600 €. A B faltam 1 600 € em agosto. Em setembro já sobram 6 400 €. Sem suplemento, B cobre o pagamento em agosto, mas fica sem margem.</div></details>
+</div></div></section><section id="ordem" aria-labelledby="tit2" hidden>
+<h1 id="tit2" tabindex="-1">A ordem dos ganhos faz diferença?</h1>
+<p class="intro">Duas carteiras aplicam 100 000 € e recebem as mesmas taxas, +26% e −14%, em ordem inversa. O levantamento acontece no fim de cada ano. Antes de mexeres nos controlos, tenta prever o efeito de o retirar.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Plano de levantamentos</h2><button class="reset">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="w">Levantamento por ano</label><span class="value" id="wOut"></span></div>
+<input type="range" id="w" min="0" max="4000" step="100" value="4000"><div class="ends"><span>0 €</span><span>4 000 €</span></div></div><div class="inputs"><div class="label"><label for="pairs">Prazo em anos</label><span class="value" id="pairsOut"></span></div>
+<input type="range" id="pairs" min="2" max="30" step="2" value="30"><div class="ends"><span>2 anos</span><span>30 anos</span></div></div></div>
+<div class="buttons"><button data-set="w" data-n="0">Sem levantamentos</button><button data-set="w" data-n="4000">Retirar 4 000 €</button><button data-set="pairs" data-n="2">Primeiros dois anos</button></div>
+<p class="quick" id="quick2"></p><p class="hint">Usamos prazos pares para comparar exatamente o mesmo conjunto de taxas. Cada ano começa com o saldo anterior, multiplica-o por um mais a taxa anual e retira o levantamento.</p>
+</div>
+<div class="ledger"><h2>Saldo após o levantamento</h2>
+<table aria-label="Saldo após o levantamento"><thead><tr><th scope="col">Momento</th><th scope="col">+26% primeiro</th><th scope="col">−14% primeiro</th></tr></thead><tbody id="lines2"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big2"></span><span id="label2"></span></p>
+<p class="verdict" id="desc2"></p></div><p class="method">A diferença entre os dois saldos mede aqui o efeito da ordem das rendibilidades, ou sequence-of-returns risk. Nenhuma das duas sequências representa uma previsão.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Durante 30 anos, quanto custa começar pela queda quando retiras 4 000 € por ano?</p>
+<details><summary>Conferir a resposta</summary><div>O saldo final desce de 125 691,03 € para 81 010,98 €. Perdes <b>44 680,05 €</b> em relação à ordem inversa. Com levantamento zero, o saldo final das duas estratégias é 333 453,24 €. Os fatores podem trocar de ordem sem alterar o produto.</div></details>
+</div></div></section><section id="caudas" aria-labelledby="tit3" hidden>
+<h1 id="tit3" tabindex="-1">Qual modelo te deixa pagar a tempo?</h1>
+<p class="intro">Os dois modelos partem de 100 000 €, têm rendibilidade esperada de 6% e volatilidade de 10%. Ao fim de um ano tens de pagar uma fatura. Compara a probabilidade de falhar o pagamento e o montante que poderá faltar.</p>
+<div class="split">
+<div class="controls">
+<div class="headrow"><h2>Compromisso no fim do ano</h2><button class="reset">Repor valores</button></div>
+<div class="fields"><div class="inputs"><div class="label"><label for="bill">Valor da fatura</label><span class="value" id="billOut"></span></div>
+<input type="range" id="bill" min="75000" max="120000" step="1000" value="80000"><div class="ends"><span>75 000 €</span><span>120 000 €</span></div></div><div class="inputs"><div class="label"><label for="alarm">Limiar do alerta</label><span class="value" id="alarmOut"></span></div>
+<input type="range" id="alarm" min="0" max="100" step="1" value="5"><div class="ends"><span>0%</span><span>100%</span></div></div></div>
+<div class="buttons"><button data-set="bill" data-n="96000">96 000 €</button><button data-set="bill" data-n="97000">97 000 €</button><button data-set="bill" data-n="110000">110 000 €</button></div>
+<p class="quick" id="quick3"></p><p class="hint">Em X terminas com 96 000 € ou 116 000 €, com probabilidades iguais. Em Y terminas com 56 000 €, 106 000 € ou 156 000 €, com probabilidades de 2%, 96% e 2%.</p>
+</div>
+<div class="ledger"><h2>Probabilidade e dimensão do défice</h2>
+<table aria-label="Probabilidade e dimensão do défice"><thead><tr><th scope="col">Modelo</th><th scope="col">Falta dinheiro</th><th scope="col">Pior défice</th><th scope="col">Alerta</th></tr></thead><tbody id="lines3"></tbody></table>
+<div aria-live="polite" aria-atomic="true"><p class="summary"><span class="big" id="big3"></span><span id="label3"></span></p>
+<p class="verdict" id="desc3"></p></div><p class="method">Há défice quando o saldo é estritamente inferior à fatura. O alerta dispara quando a probabilidade de défice ultrapassa o limiar. Para o défice esperado, multiplica cada falta de dinheiro pela sua probabilidade e soma também os casos sem défice, que valem zero.</p>
+</div></div>
+<div class="question"><h2>Experimenta</h2><div>
+<p>Uma fatura de 97 000 € torna o modelo Y preferível em todos os critérios?</p>
+<details><summary>Conferir a resposta</summary><div>Y falha só em <b>2%</b> dos casos e X falha em 50%. Contudo, o pior défice de Y é de 41 000 € e o de X é de 1 000 €. O défice esperado de Y também é superior, 820 € contra 500 €. A escolha depende do prejuízo que importa evitar.</div></details>
+</div></div></section>
+<footer><span id="source"></span><a id="next" href="#ordem">Seguinte</a></footer>
+</main><script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const fmt=(v,d=0)=>Math.abs(v).toFixed(d).replace(/^(\d+)(?=\.|$)/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")).replace(".",",");
+const signed=(v,d,show=false)=>(v<0?"−":show&&v>0?"+":"")+fmt(v,d);
+const eur=(v,d=0,show=false)=>signed(v,d,show)+"\u00a0€";
+const pct=(v,d=2,show=false)=>signed(v,d,show)+"%";
+const n=id=>Number(by(id).value);
+function control(id,label){put(id+"Out",label);by(id).setAttribute("aria-valuetext",label)}
+function result(id,v,label){by(id).className="big "+(v<0?"bad":v>0?"good":"");put(id,label)}
+
+function display(id,lines,amount,label,desc,dir=0){
+  const grid=by("lines"+id)
+  grid.replaceChildren()
+  lines.forEach(row=>{let tr=grid.insertRow();row.forEach((v,i)=>{const cell=document.createElement(i===0?"th":"td");cell.textContent=v;if(i===0)cell.scope="row";tr.append(cell)})})
+  put("quick"+id,amount+" "+label)
+  result("big"+id,dir,amount)
+  put("label"+id,label)
+  put("desc"+id,desc)
+}
+
+function upd1(){
+ const m=n('m'),extra=n('extra'),title=['junho','julho','agosto','setembro'][m-6],a=100000+4700*m/12,b=[65000,72000,80000,88000][m-6],bill=80000+(m>6?800*extra:0),diff=b-bill;
+ control('m',title);control('extra',pct(extra,1));
+ display(1,[['A',eur(a,2),eur(bill),eur(a-bill,2,true)],['B',eur(b),eur(bill),eur(diff,0,true)]],eur(Math.abs(diff)),diff<0?'em falta na carteira B':diff>0?'de sobra na carteira B':'de margem na carteira B',
+ 'Em '+title+', '+(diff<0?'apenas A cobre a fatura.':diff>0?'as duas carteiras cobrem a fatura.':'B cobre a fatura até ao último euro.')+' Em A sobram '+eur(a-bill,2)+'.'+(m===6?' O suplemento só se aplica nos meses seguintes.':''),diff);
+}
+function upd2(){
+ const w=n('w'),years=n('pairs');control('w',eur(w));control('pairs',years+' anos');
+ let a=100000,b=100000,lines=[['Início',eur(a),eur(b)]];
+ for(let i=1;i<=years;++i){
+ a=a*(i%2?1.26:.86)-w;b=b*(i%2?.86:1.26)-w;
+ if([1,2,10,20,years].includes(i))lines.push(['Ano '+i,eur(a,2),eur(b,2)]);
+ }
+ const diff=Math.abs(a-b)<1e-7?0:a-b;
+ display(2,lines,eur(diff,2),'de diferença no fim de '+years+' anos',w?'Ao fim do primeiro par, a diferença já é de '+eur(.4*w,2)+'. O mesmo levantamento deixa menos dinheiro investido antes da recuperação quando a queda vem primeiro.':'A ordem mudou o primeiro saldo anual, mas o mesmo produto dos fatores dá o mesmo saldo final.');
+}
+function upd3(){
+ const bill=n('bill'),th=n('alarm');control('bill',eur(bill));control('alarm',pct(th,0));
+ const evaluate=(name,data)=>{let p=0,d=0,e=0;for(let [wealth,weight] of data){if(wealth<bill)p+=weight;d=Math.max(d,bill-wealth);e+=Math.max(0,bill-wealth)*weight/100}return {p,d,e,row:[name,pct(p,0),eur(d),p>th?'Sim':'Não']}};
+ const x=evaluate('X',[[96000,50],[116000,50]]),y=evaluate('Y',[[56000,2],[106000,96],[156000,2]]);
+ display(3,[x.row,y.row],x.p<y.p?'X':x.p>y.p?'Y':'Empate',x.p===y.p?'na probabilidade de défice':'tem menor probabilidade de défice','O défice esperado é de '+eur(x.e)+' em X e de '+eur(y.e)+' em Y. '+(x.p<y.p&&x.e>y.e||x.p>y.p&&x.e<y.e?'A frequência das falhas e a falta média de dinheiro apontam para escolhas diferentes.':'Compara também a gravidade do pior resultado.'));
+}
+
+const pages={prazo:[upd1,"1 e 12","Explorar a fatura"],ordem:[upd2,"5, 6 e 15","Explorar os 30 anos"],caudas:[upd3,"7, 8 e 16","Explorar o risco de falhar"]};
+for(const [id,[update]] of Object.entries(pages)){
+ const section=by(id);
+ section.querySelectorAll("input").forEach(el=>el.addEventListener("input",update));
+ section.querySelector(".reset").addEventListener("click",()=>{
+ section.querySelectorAll("input").forEach(el=>el.value=el.defaultValue);section.querySelector("details").open=false;update();
+ });
+ section.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{by(b.dataset.set).value=b.dataset.n;update()}));
+ update();
+}
+function navigate(focus){
+ const hash=location.hash.slice(1),key=Object.hasOwn(pages,hash)?hash:"prazo";
+ const keys=Object.keys(pages),next=keys[(keys.indexOf(key)+1)%keys.length];
+ keys.forEach(id=>by(id).hidden=id!==key);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+key?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ put("source","Capítulo 2, pp. "+pages[key][1]+". Cenários fictícios, sem impostos nem custos de negociação.");
+ by("next").href="#"+next;put("next",pages[next][2]);
+ if(focus)by(key).querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+window.addEventListener("load",()=>navigate(false));
+navigate(false);
+</script></body></html>
